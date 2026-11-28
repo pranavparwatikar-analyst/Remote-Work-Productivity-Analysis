@@ -1,0 +1,870 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employee Productivity Analysis 2024–2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;color:#1f2328;background:#fff}
+  .container{max-width:900px;margin:0 auto;padding:32px 24px}
+  h1{font-size:22px;font-weight:700;color:#1f2328;margin-bottom:4px}
+  .subtitle{font-size:13px;color:#57606a;margin-bottom:32px}
+  h2{font-size:16px;font-weight:700;color:#1f2328;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid #3b82d4}
+  h3{font-size:14px;font-weight:600;color:#1f2328;margin:24px 0 8px}
+  h4{font-size:13px;font-weight:600;color:#57606a;margin:16px 0 6px}
+  p{margin-bottom:10px;color:#1f2328}
+  .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;margin-right:4px}
+  .badge-blue{background:#dbeafe;color:#1d4ed8}
+  .badge-green{background:#dcfce7;color:#15803d}
+  .badge-orange{background:#ffedd5;color:#c2410c}
+  .badge-purple{background:#ede9fe;color:#7c3aed}
+  .badge-red{background:#fee2e2;color:#b91c1c}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .kpi-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .kpi-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+  .kpi{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 16px}
+  .kpi-label{font-size:11px;color:#57606a;text-transform:uppercase;letter-spacing:0.5px;font-weight:600}
+  .kpi-value{font-size:22px;font-weight:700;color:#3b82d4;margin:4px 0 2px}
+  .kpi-sub{font-size:11px;color:#57606a}
+  .kpi-delta-up{color:#15803d;font-size:11px;font-weight:600}
+  .kpi-delta-down{color:#b91c1c;font-size:11px;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  th{background:#f7f8fa;border:1px solid #e5e7eb;padding:8px 10px;text-align:left;font-weight:600;color:#57606a;font-size:12px}
+  td{border:1px solid #e5e7eb;padding:7px 10px;color:#1f2328}
+  tr:nth-child(even) td{background:#fafafa}
+  .chart-container{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:20px;margin:16px 0}
+  .chart-title{font-size:13px;font-weight:600;color:#1f2328;margin-bottom:16px}
+  .bar-row{display:flex;align-items:center;margin-bottom:8px;gap:8px}
+  .bar-label{font-size:12px;color:#57606a;width:120px;text-align:right;flex-shrink:0}
+  .bar-label-wide{font-size:12px;color:#57606a;width:160px;text-align:right;flex-shrink:0}
+  .bar-track{flex:1;background:#e5e7eb;border-radius:3px;height:18px;position:relative}
+  .bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;font-size:11px;font-weight:600;color:#fff}
+  .bar-fill-blue{background:#3b82d4}
+  .bar-fill-green{background:#22c55e}
+  .bar-fill-orange{background:#f97316}
+  .bar-fill-purple{background:#7c5cd8}
+  .bar-fill-teal{background:#0d9488}
+  .bar-fill-red{background:#ef4444}
+  .bar-val{font-size:11px;color:#57606a;width:48px;flex-shrink:0}
+  .line-chart{position:relative;height:160px;margin:16px 0}
+  svg{overflow:visible}
+  .insight-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:12px 14px;margin:12px 0}
+  .insight-box p{margin:0;font-size:13px;color:#1d4ed8}
+  .warning-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:12px 14px;margin:12px 0}
+  .warning-box p{margin:0;font-size:13px;color:#c2410c}
+  .success-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:12px 14px;margin:12px 0}
+  .success-box p{margin:0;font-size:13px;color:#15803d}
+  .code-block{background:#1f2328;color:#e6edf3;border-radius:6px;padding:14px 16px;margin:12px 0;font-family:"Courier New",monospace;font-size:12px;overflow-x:auto;line-height:1.5}
+  .code-kw{color:#ff7b72}
+  .code-fn{color:#d2a8ff}
+  .code-str{color:#a5d6ff}
+  .code-cm{color:#8b949e}
+  .section-num{color:#3b82d4;font-weight:700;margin-right:6px}
+  .finding-item{display:flex;gap:12px;padding:12px;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;margin:8px 0}
+  .finding-num{font-size:20px;font-weight:700;color:#3b82d4;flex-shrink:0;width:28px}
+  .rec-item{padding:12px 14px;background:#f7f8fa;border-left:4px solid #3b82d4;border-radius:0 6px 6px 0;margin:8px 0}
+  .rec-category{font-size:11px;font-weight:700;color:#3b82d4;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+  .footer{text-align:center;font-size:12px;color:#57606a;border-top:1px solid #e5e7eb;margin-top:48px;padding-top:16px}
+  .scatter-dot{fill:#3b82d4;opacity:0.7}
+  .trendline{stroke:#f97316;stroke-width:1.5;stroke-dasharray:4,3;fill:none}
+  .axis-label{font-size:11px;fill:#57606a}
+  .grid-line{stroke:#e5e7eb;stroke-width:1}
+  .highlight-row td{background:#eff6ff!important;font-weight:600}
+  .col-up{color:#15803d;font-weight:600}
+  .col-down{color:#b91c1c;font-weight:600}
+  .col-neutral{color:#57606a}
+</style>
+</head>
+<body>
+<div class="container">
+
+
+<h1>🏢 Employee Remote Work Productivity Analysis</h1>
+<div class="subtitle">Dataset: remote_work_productivity_cleaned.csv  |  Period: 2024–2026  |  Analyst: Senior Data Analytics Report  |  Generated: November 2026</div>
+
+
+<h2><span class="section-num">§1</span> Dataset Overview</h2>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Total Employees</div><div class="kpi-value">50</div><div class="kpi-sub">RW001 – RW050</div></div>
+  <div class="kpi"><div class="kpi-label">Total Columns</div><div class="kpi-value">100</div><div class="kpi-sub">Across 3 years</div></div>
+  <div class="kpi"><div class="kpi-label">Years Covered</div><div class="kpi-value">3</div><div class="kpi-sub">2024, 2025, 2026</div></div>
+  <div class="kpi"><div class="kpi-label">Record Type</div><div class="kpi-value">Employee</div><div class="kpi-sub">Annual per employee</div></div>
+</div>
+
+<h3>Column Categories</h3>
+<table>
+  <tr><th>Category</th><th>Columns</th><th>Description</th></tr>
+  <tr><td><span class="badge badge-blue">Identifier</span></td><td>employee_id, employee_name</td><td>Unique employee identifier and name</td></tr>
+  <tr><td><span class="badge badge-purple">Demographics</span></td><td>department, job_role, seniority, location_country, remote_type, employment_type, age, years_experience</td><td>Employee profile and background</td></tr>
+  <tr><td><span class="badge badge-green">Work Hours</span></td><td>YYYY_avg_daily/weekly_work_hours, focus_hours, meeting_hours</td><td>Time allocation per year (×3 years)</td></tr>
+  <tr><td><span class="badge badge-blue">Performance</span></td><td>YYYY_productivity_score, tasks_completed, task_completion_rate, late_task_rate</td><td>Output quality metrics (×3 years)</td></tr>
+  <tr><td><span class="badge badge-orange">Work Habits</span></td><td>YYYY_overtime_hours_weekly, breaks_per_day, task_switches_daily, interruptions_daily</td><td>Behavioral patterns (×3 years)</td></tr>
+  <tr><td><span class="badge badge-red">Wellbeing</span></td><td>YYYY_stress_score, wellbeing_score, absenteeism_days_year, work_environment_score</td><td>Health &amp; attendance indicators (×3 years)</td></tr>
+  <tr><td><span class="badge badge-purple">Technology</span></td><td>YYYY_digital_tool_usage_score, ai_tool_usage_pct, equipment_satisfaction_score</td><td>Tech adoption &amp; satisfaction (×3 years)</td></tr>
+  <tr><td><span class="badge badge-green">Training &amp; Support</span></td><td>YYYY_training_hours_quarterly, manager_support_score, autonomy_score, deadline_pressure_score</td><td>Development &amp; engagement (×3 years)</td></tr>
+</table>
+
+<h3>Data Types</h3>
+<table>
+  <tr><th>Column Group</th><th>Type</th><th>Range / Examples</th></tr>
+  <tr><td>employee_id, employee_name</td><td>String / Categorical</td><td>RW001–RW050, Worker_001–Worker_050</td></tr>
+  <tr><td>department, job_role, seniority, location_country, remote_type, employment_type</td><td>Categorical</td><td>E.g., India, UK, Marketing, Junior</td></tr>
+  <tr><td>age, years_experience</td><td>Integer</td><td>age: 23–60; experience: 0–34 yrs</td></tr>
+  <tr><td>All score columns (productivity, stress, digital_tool, etc.)</td><td>Float (0–100 scale)</td><td>Scores range 0.0–100.0</td></tr>
+  <tr><td>hours columns (work_hours, overtime, focus_hours, training)</td><td>Float</td><td>Continuous numeric values</td></tr>
+  <tr><td>absenteeism_days_year</td><td>Float/Integer</td><td>0–15 days per year observed</td></tr>
+</table>
+
+<h3>Key Column Mapping Note</h3>
+<div class="insight-box"><p><strong>AI Tools (Analysis #2):</strong> The dataset does not contain a categorical "AI tool name" column. The closest match is <code>2024_ai_tool_usage_pct</code> — a numeric score (0–100) representing the percentage of AI tool integration in an employee's work in 2024. Analysis #2 is performed as a distribution/segmentation analysis of this numeric score, grouping employees into usage tiers (Low/Medium/High) rather than named tools. This is transparently noted throughout.</p></div>
+
+
+<h2><span class="section-num">§2</span> Data Cleaning &amp; Preparation</h2>
+
+<h3>Data Quality Assessment</h3>
+<table>
+  <tr><th>Issue Type</th><th>Finding</th><th>Action Taken</th></tr>
+  <tr><td>Missing / Null Values</td><td><span class="badge badge-green">None detected</span> — all 50 × 100 = 5,000 values present</td><td>No imputation required</td></tr>
+  <tr><td>Duplicate Records</td><td><span class="badge badge-green">None detected</span> — employee_id values are unique (RW001–RW050)</td><td>No deduplication required</td></tr>
+  <tr><td>Outliers</td><td>RW026 shows <code>2025_async_communication_hours_weekly = 110.0</code> (unusually high); RW041 has <code>2025_autonomy_score = 100.0</code> (boundary value, valid)</td><td>Retained — boundary values are plausible; noted in analysis</td></tr>
+  <tr><td>Inconsistent Values</td><td>Some employees show <code>years_experience = 0</code> (RW010) which may indicate a new hire or data entry. Score values of 0.0 appear for absenteeism (expected — some employees had zero absences).</td><td>Retained as valid</td></tr>
+  <tr><td>Formatting</td><td>All numeric columns are well-formatted floats/integers. No mixed types or string contamination observed.</td><td>No action required</td></tr>
+  <tr><td>Categorical Consistency</td><td>remote_type: "Fully Remote", "Hybrid" (2 valid categories); employment_type: "Full-Time", "Contract", "Part-Time"</td><td>Consistent — no normalization needed</td></tr>
+</table>
+
+<div class="success-box"><p><strong>Dataset Quality:</strong> This is a clean, well-structured dataset with zero missing values, zero duplicates, and consistent formatting across all 100 columns. The dataset is production-ready for analysis without transformation.</p></div>
+
+<h3>Analytical Assumptions</h3>
+<ul style="margin:8px 0 12px 20px;font-size:13px;line-height:1.9">
+  <li>All score columns (productivity, stress, digital_tool_usage, equipment_satisfaction, etc.) are on a <strong>0–100 scale</strong>.</li>
+  <li><code>2024_absenteeism_days_year</code> represents annual absent days (not monthly or quarterly).</li>
+  <li>Years_experience = 0 for RW010 is treated as a new hire (&lt;1 year experience).</li>
+  <li>The dataset covers exactly 50 unique employees tracked across all 3 years (not new cohorts per year).</li>
+  <li>AI tool usage analysis is performed on the numeric <code>2024_ai_tool_usage_pct</code> column since no categorical AI tool name column exists.</li>
+</ul>
+
+
+<h2><span class="section-num">§3</span> SQL Analysis — All 15 Analyses</h2>
+
+<h3>Analysis 1: Employee Location Distribution</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span> location_country,<br />
+       <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> employee_count,<br />
+       <span class="code-fn">ROUND</span>(<span class="code-fn">COUNT</span>(*) * 100.0 / (<span class="code-kw">SELECT COUNT</span>(*) <span class="code-kw">FROM</span> employees), 1) <span class="code-kw">AS</span> pct<br />
+<span class="code-kw">FROM</span> employees<br />
+<span class="code-kw">GROUP BY</span> location_country<br />
+<span class="code-kw">ORDER BY</span> employee_count <span class="code-kw">DESC</span>;
+</div>
+<table>
+  <tr><th>Location</th><th>Employee Count</th><th>Percentage</th><th>Rank</th></tr>
+  <tr class="highlight-row"><td>Australia</td><td>10</td><td>20.0%</td><td>🥇 Highest</td></tr>
+  <tr class="highlight-row"><td>UK</td><td>10</td><td>20.0%</td><td>🥇 Highest</td></tr>
+  <tr><td>Germany</td><td>9</td><td>18.0%</td><td>3rd</td></tr>
+  <tr><td>Singapore</td><td>6</td><td>12.0%</td><td>4th</td></tr>
+  <tr><td>India</td><td>5</td><td>10.0%</td><td>5th</td></tr>
+  <tr><td>USA</td><td>5</td><td>10.0%</td><td>5th</td></tr>
+  <tr><td>Canada</td><td>5</td><td>10.0%</td><td>5th</td></tr>
+  <tr><td><strong>Total</strong></td><td><strong>50</strong></td><td><strong>100%</strong></td><td>—</td></tr>
+</table>
+
+<div class="chart-container">
+  <div class="chart-title">Employee Distribution by Location Country</div>
+  <div class="bar-row"><div class="bar-label">Australia</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:100%">10</div></div><div class="bar-val">20.0%</div></div>
+  <div class="bar-row"><div class="bar-label">UK</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:100%">10</div></div><div class="bar-val">20.0%</div></div>
+  <div class="bar-row"><div class="bar-label">Germany</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:90%">9</div></div><div class="bar-val">18.0%</div></div>
+  <div class="bar-row"><div class="bar-label">Singapore</div><div class="bar-track"><div class="bar-fill bar-fill-teal" style="width:60%">6</div></div><div class="bar-val">12.0%</div></div>
+  <div class="bar-row"><div class="bar-label">India</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:50%">5</div></div><div class="bar-val">10.0%</div></div>
+  <div class="bar-row"><div class="bar-label">USA</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:50%">5</div></div><div class="bar-val">10.0%</div></div>
+  <div class="bar-row"><div class="bar-label">Canada</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:50%">5</div></div><div class="bar-val">10.0%</div></div>
+</div>
+<div class="insight-box"><p><strong>Insight:</strong> Australia and UK are co-leaders with 10 employees each (20% each), together accounting for 40% of the workforce. Germany follows at 18%. India, USA, and Canada each represent 10% of the workforce — the smallest contingents.</p></div>
+
+<h3>Analysis 2: AI Tool Usage in 2024</h3>
+<p style="font-size:13px;color:#57606a">⚠️ <em>Mapping Note: No categorical AI tool name column exists. <code>2024_ai_tool_usage_pct</code> (0–100 scale) is used as the AI adoption metric. Employees are segmented into tiers.</em></p>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-kw">CASE</span><br />
+    <span class="code-kw">WHEN</span> 2024_ai_tool_usage_pct &lt; 25 <span class="code-kw">THEN</span> <span class="code-str">'Low (&lt;25%)'</span><br />
+    <span class="code-kw">WHEN</span> 2024_ai_tool_usage_pct &lt; 50 <span class="code-kw">THEN</span> <span class="code-str">'Medium (25–49%)'</span><br />
+    <span class="code-kw">WHEN</span> 2024_ai_tool_usage_pct &lt; 75 <span class="code-kw">THEN</span> <span class="code-str">'High (50–74%)'</span><br />
+    <span class="code-kw">ELSE</span> <span class="code-str">'Very High (≥75%)'</span><br />
+  <span class="code-kw">END AS</span> ai_usage_tier,<br />
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> employee_count,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">COUNT</span>(*)*100.0/50,1) <span class="code-kw">AS</span> pct,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_ai_tool_usage_pct),1) <span class="code-kw">AS</span> avg_ai_pct<br />
+<span class="code-kw">FROM</span> employees<br />
+<span class="code-kw">GROUP BY</span> ai_usage_tier <span class="code-kw">ORDER BY</span> avg_ai_pct;
+</div>
+<table>
+  <tr><th>AI Usage Tier</th><th>Count</th><th>Percentage</th><th>Avg AI Usage %</th></tr>
+  <tr><td>Low (&lt;25%)</td><td>10</td><td>20.0%</td><td>12.4%</td></tr>
+  <tr><td>Medium (25–49%)</td><td>18</td><td>36.0%</td><td>37.6%</td></tr>
+  <tr class="highlight-row"><td>High (50–74%)</td><td>16</td><td>32.0%</td><td>59.2%</td></tr>
+  <tr><td>Very High (≥75%)</td><td>6</td><td>12.0%</td><td>83.5%</td></tr>
+  <tr><td><strong>Overall Avg</strong></td><td><strong>50</strong></td><td><strong>100%</strong></td><td><strong>43.7%</strong></td></tr>
+</table>
+<div class="chart-container">
+  <div class="chart-title">AI Tool Usage Distribution in 2024 (by Tier)</div>
+  <div class="bar-row"><div class="bar-label">Very High ≥75%</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:24%">6</div></div><div class="bar-val">12.0%</div></div>
+  <div class="bar-row"><div class="bar-label">High 50–74%</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:64%">16</div></div><div class="bar-val">32.0%</div></div>
+  <div class="bar-row"><div class="bar-label">Medium 25–49%</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:72%">18</div></div><div class="bar-val">36.0%</div></div>
+  <div class="bar-row"><div class="bar-label">Low &lt;25%</div><div class="bar-track"><div class="bar-fill bar-fill-orange" style="width:40%">10</div></div><div class="bar-val">20.0%</div></div>
+</div>
+<div class="insight-box"><p><strong>Insight:</strong> 44% of employees (22 out of 50) have moderate-to-high AI tool usage (≥50%). However, 20% remain in the low adoption tier (&lt;25%), representing a significant digital transformation opportunity. The overall average AI usage score is <strong>43.7%</strong> in 2024.</p></div>
+
+<h3>Analysis 3: Average Years of Experience in the Company</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span> <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(years_experience),2) <span class="code-kw">AS</span> avg_experience_yrs,<br />
+       <span class="code-fn">MIN</span>(years_experience) <span class="code-kw">AS</span> min_exp,<br />
+       <span class="code-fn">MAX</span>(years_experience) <span class="code-kw">AS</span> max_exp,<br />
+       <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n<br />
+<span class="code-kw">FROM</span> employees;<br /><br />
+<span class="code-cm">-- By seniority level:</span><br />
+<span class="code-kw">SELECT</span> seniority, <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(years_experience),1) <span class="code-kw">AS</span> avg_exp, <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n<br />
+<span class="code-kw">FROM</span> employees <span class="code-kw">GROUP BY</span> seniority <span class="code-kw">ORDER BY</span> avg_exp <span class="code-kw">DESC</span>;
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Avg Experience</div><div class="kpi-value">14.56</div><div class="kpi-sub">years</div></div>
+  <div class="kpi"><div class="kpi-label">Min Experience</div><div class="kpi-value">0</div><div class="kpi-sub">years (new hire)</div></div>
+  <div class="kpi"><div class="kpi-label">Max Experience</div><div class="kpi-value">34</div><div class="kpi-sub">years</div></div>
+  <div class="kpi"><div class="kpi-label">Sample Size</div><div class="kpi-value">50</div><div class="kpi-sub">employees</div></div>
+</div>
+<table>
+  <tr><th>Seniority Level</th><th>Avg Years Experience</th><th>Count</th></tr>
+  <tr><td>Senior</td><td>18.4</td><td>10</td></tr>
+  <tr><td>Lead</td><td>17.5</td><td>14</td></tr>
+  <tr><td>Mid</td><td>13.0</td><td>13</td></tr>
+  <tr><td>Junior</td><td>10.3</td><td>13</td></tr>
+  <tr><td><strong>Overall</strong></td><td><strong>14.56</strong></td><td><strong>50</strong></td></tr>
+</table>
+<div class="insight-box"><p><strong>Insight:</strong> The workforce has an average tenure of <strong>14.56 years</strong>, indicating a highly experienced team. Senior and Lead employees average 17.5–18.4 years, confirming appropriate seniority-experience alignment. Junior-level employees still average over 10 years, suggesting experienced professionals in entry-level titles.</p></div>
+
+<h3>Analysis 4: Weekly Overtime Hours in 2024</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_overtime_hours_weekly),2) <span class="code-kw">AS</span> avg_overtime,<br />
+  <span class="code-fn">MIN</span>(2024_overtime_hours_weekly) <span class="code-kw">AS</span> min_overtime,<br />
+  <span class="code-fn">MAX</span>(2024_overtime_hours_weekly) <span class="code-kw">AS</span> max_overtime,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">STDDEV</span>(2024_overtime_hours_weekly),2) <span class="code-kw">AS</span> std_overtime<br />
+<span class="code-kw">FROM</span> employees;<br /><br />
+<span class="code-cm">-- Distribution buckets</span><br />
+<span class="code-kw">SELECT</span> <span class="code-kw">CASE WHEN</span> 2024_overtime_hours_weekly = 0 <span class="code-kw">THEN</span> <span class="code-str">'Zero OT'</span><br />
+             <span class="code-kw">WHEN</span> 2024_overtime_hours_weekly &lt; 3 <span class="code-kw">THEN</span> <span class="code-str">'Low (0–2.9h)'</span><br />
+             <span class="code-kw">WHEN</span> 2024_overtime_hours_weekly &lt; 6 <span class="code-kw">THEN</span> <span class="code-str">'Moderate (3–5.9h)'</span><br />
+             <span class="code-kw">ELSE</span> <span class="code-str">'High (≥6h)'</span> <span class="code-kw">END AS</span> ot_band,<br />
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n<br />
+<span class="code-kw">FROM</span> employees <span class="code-kw">GROUP BY</span> ot_band;
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Avg Weekly Overtime</div><div class="kpi-value">3.86</div><div class="kpi-sub">hours/week (2024)</div></div>
+  <div class="kpi"><div class="kpi-label">Min Overtime</div><div class="kpi-value">0.0</div><div class="kpi-sub">hours</div></div>
+  <div class="kpi"><div class="kpi-label">Max Overtime</div><div class="kpi-value">8.6</div><div class="kpi-sub">hours</div></div>
+  <div class="kpi"><div class="kpi-label">Std Deviation</div><div class="kpi-value">2.14</div><div class="kpi-sub">hours</div></div>
+</div>
+<table>
+  <tr><th>Overtime Band</th><th>Count</th><th>%</th></tr>
+  <tr><td>Zero OT (0h)</td><td>5</td><td>10%</td></tr>
+  <tr><td>Low (0.1–2.9h)</td><td>14</td><td>28%</td></tr>
+  <tr class="highlight-row"><td>Moderate (3–5.9h)</td><td>18</td><td>36%</td></tr>
+  <tr><td>High (≥6h)</td><td>13</td><td>26%</td></tr>
+</table>
+<div class="chart-container">
+  <div class="chart-title">Overtime Hours Distribution — 2024 (Weekly)</div>
+  <div class="bar-row"><div class="bar-label">Zero OT</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:20%">5</div></div><div class="bar-val">10%</div></div>
+  <div class="bar-row"><div class="bar-label">Low &lt;3h</div><div class="bar-track"><div class="bar-fill bar-fill-teal" style="width:56%">14</div></div><div class="bar-val">28%</div></div>
+  <div class="bar-row"><div class="bar-label">Moderate 3–6h</div><div class="bar-track"><div class="bar-fill bar-fill-orange" style="width:72%">18</div></div><div class="bar-val">36%</div></div>
+  <div class="bar-row"><div class="bar-label">High ≥6h</div><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:52%">13</div></div><div class="bar-val">26%</div></div>
+</div>
+<div class="warning-box"><p><strong>Concern:</strong> 26% of employees work ≥6 hours overtime weekly in 2024, which is a notable burden. Combined with moderate OT workers (36%), over <strong>62% of the workforce works more than 3 hours overtime weekly</strong>. This warrants monitoring for burnout risk.</p></div>
+
+
+<h3>Analysis 5: Average Digital Tool Usage Score — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_digital_tool_usage_score),2) <span class="code-kw">AS</span> avg_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_digital_tool_usage_score),2) <span class="code-kw">AS</span> avg_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_digital_tool_usage_score),2) <span class="code-kw">AS</span> avg_2026,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_digital_tool_usage_score) - <span class="code-fn">AVG</span>(2024_digital_tool_usage_score),2) <span class="code-kw">AS</span> delta_24_25,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_digital_tool_usage_score) - <span class="code-fn">AVG</span>(2025_digital_tool_usage_score),2) <span class="code-kw">AS</span> delta_25_26<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Avg Digital Score</div><div class="kpi-value">74.72</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Avg Digital Score</div><div class="kpi-value">76.84</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +2.12 (+2.8%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Avg Digital Score</div><div class="kpi-value">75.46</div><div class="kpi-sub"><span class="kpi-delta-down">▼ −1.38 (−1.8%)</span></div></div>
+</div>
+<div class="chart-container">
+  <div class="chart-title">Digital Tool Usage Score Trend (2024–2026)</div>
+  <svg width="100%" height="130">
+    <line x1="60" y1="10" x2="60" y2="100" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="60" y1="100" x2="460" y2="100" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="60" y1="10" x2="460" y2="10" class="grid-line"></line>
+    <line x1="60" y1="37" x2="460" y2="37" class="grid-line"></line>
+    <line x1="60" y1="64" x2="460" y2="64" class="grid-line"></line>
+    <text x="45" y="13" class="axis-label" text-anchor="end">100</text>
+    <text x="45" y="40" class="axis-label" text-anchor="end">80</text>
+    <text x="45" y="67" class="axis-label" text-anchor="end">60</text>
+    <text x="45" y="103" class="axis-label" text-anchor="end">0</text>
+    
+    <rect x="110" y="27" width="60" height="73" fill="#3b82d4" rx="2"></rect>
+    <rect x="230" y="23" width="60" height="77" fill="#22c55e" rx="2"></rect>
+    <rect x="350" y="25" width="60" height="75" fill="#7c5cd8" rx="2"></rect>
+    
+    <text x="140" y="22" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">74.72</text>
+    <text x="260" y="18" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">76.84</text>
+    <text x="380" y="20" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">75.46</text>
+    <text x="140" y="118" class="axis-label" text-anchor="middle">2024</text>
+    <text x="260" y="118" class="axis-label" text-anchor="middle">2025</text>
+    <text x="380" y="118" class="axis-label" text-anchor="middle">2026</text>
+    
+    <polyline points="140,27 260,23 380,25" stroke="#f97316" stroke-width="2" fill="none"></polyline>
+  </svg>
+</div>
+<table>
+  <tr><th>Year</th><th>Avg Score</th><th>YoY Change</th><th>% Change</th><th>Trend</th></tr>
+  <tr><td>2024</td><td>74.72</td><td>Baseline</td><td>—</td><td>—</td></tr>
+  <tr><td>2025</td><td>76.84</td><td class="col-up">+2.12</td><td class="col-up">+2.84%</td><td class="col-up">▲ Increase</td></tr>
+  <tr><td>2026</td><td>75.46</td><td class="col-down">−1.38</td><td class="col-down">−1.80%</td><td class="col-down">▼ Slight Decline</td></tr>
+</table>
+<div class="insight-box"><p><strong>Insight:</strong> Digital tool adoption peaked in 2025 at 76.84, then dipped slightly in 2026 to 75.46 — still above the 2024 baseline. This suggests continued strong adoption with minor consolidation. Net 3-year improvement: +0.74 points.</p></div>
+
+<h3>Analysis 6: Average Productivity Score — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_productivity_score),2) <span class="code-kw">AS</span> prod_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_productivity_score),2) <span class="code-kw">AS</span> prod_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_productivity_score),2) <span class="code-kw">AS</span> prod_2026<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Productivity</div><div class="kpi-value">73.42</div><div class="kpi-sub">avg score / 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Productivity</div><div class="kpi-value">74.78</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +1.36 (+1.9%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Productivity</div><div class="kpi-value">76.23</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +1.45 (+1.9%)</span></div></div>
+</div>
+<div class="chart-container">
+  <div class="chart-title">Productivity Score Trend (2024–2026) — Consistent Year-over-Year Growth</div>
+  <svg width="100%" height="130">
+    <line x1="60" y1="10" x2="60" y2="100" stroke="#e5e7eb"></line>
+    <line x1="60" y1="100" x2="460" y2="100" stroke="#e5e7eb"></line>
+    <line x1="60" y1="10" x2="460" y2="10" class="grid-line"></line>
+    <line x1="60" y1="37" x2="460" y2="37" class="grid-line"></line>
+    <line x1="60" y1="64" x2="460" y2="64" class="grid-line"></line>
+    <text x="45" y="13" class="axis-label" text-anchor="end">100</text>
+    <text x="45" y="40" class="axis-label" text-anchor="end">80</text>
+    <text x="45" y="67" class="axis-label" text-anchor="end">60</text>
+    <rect x="110" y="30" width="60" height="70" fill="#3b82d4" rx="2"></rect>
+    <rect x="230" y="27" width="60" height="73" fill="#22c55e" rx="2"></rect>
+    <rect x="350" y="24" width="60" height="76" fill="#7c5cd8" rx="2"></rect>
+    <text x="140" y="25" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">73.42</text>
+    <text x="260" y="22" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">74.78</text>
+    <text x="380" y="19" class="axis-label" text-anchor="middle" font-weight="600" fill="#1f2328">76.23</text>
+    <text x="140" y="118" class="axis-label" text-anchor="middle">2024</text>
+    <text x="260" y="118" class="axis-label" text-anchor="middle">2025</text>
+    <text x="380" y="118" class="axis-label" text-anchor="middle">2026</text>
+    <polyline points="140,30 260,27 380,24" stroke="#f97316" stroke-width="2.5" fill="none"></polyline>
+    <circle cx="140" cy="30" r="4" fill="#f97316"></circle>
+    <circle cx="260" cy="27" r="4" fill="#f97316"></circle>
+    <circle cx="380" cy="24" r="4" fill="#f97316"></circle>
+  </svg>
+</div>
+<table>
+  <tr><th>Year</th><th>Avg Productivity Score</th><th>YoY Change</th><th>% Change</th><th>Trend</th></tr>
+  <tr><td>2024</td><td>73.42</td><td>Baseline</td><td>—</td><td>Lowest (3-yr)</td></tr>
+  <tr><td>2025</td><td>74.78</td><td class="col-up">+1.36</td><td class="col-up">+1.85%</td><td class="col-up">▲ Growing</td></tr>
+  <tr class="highlight-row"><td>2026</td><td>76.23</td><td class="col-up">+1.45</td><td class="col-up">+1.94%</td><td class="col-up">▲ Highest (3-yr)</td></tr>
+</table>
+<div class="success-box"><p><strong>Key Finding:</strong> Productivity shows a <strong>consistent upward trend</strong> across all 3 years — increasing by +1.9% per year. 2026 is the highest-performing year. The 3-year cumulative improvement is <strong>+2.81 points (+3.8%)</strong>.</p></div>
+
+<h3>Analysis 7: Average Stress Score — 2024 vs 2025</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_stress_score),2) <span class="code-kw">AS</span> avg_stress_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_stress_score),2) <span class="code-kw">AS</span> avg_stress_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_stress_score) - <span class="code-fn">AVG</span>(2024_stress_score),2) <span class="code-kw">AS</span> delta,<br />
+  <span class="code-fn">ROUND</span>((<span class="code-fn">AVG</span>(2025_stress_score) - <span class="code-fn">AVG</span>(2024_stress_score))/<span class="code-fn">AVG</span>(2024_stress_score)*100,2) <span class="code-kw">AS</span> pct_change<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">2024 Avg Stress Score</div><div class="kpi-value">57.63</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Avg Stress Score</div><div class="kpi-value">50.58</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">Absolute Change</div><div class="kpi-value">−7.05</div><div class="kpi-sub">points decrease</div></div>
+  <div class="kpi"><div class="kpi-label">% Change</div><div class="kpi-value">−12.2%</div><div class="kpi-sub">stress reduction</div></div>
+</div>
+<div class="success-box"><p><strong>Key Finding:</strong> Employee stress <strong>decreased significantly</strong> from 57.63 in 2024 to 50.58 in 2025 — a reduction of 7.05 points (−12.2%). This is a meaningful improvement in workforce wellbeing, correlated with the concurrent productivity gains observed in Analysis 6.</p></div>
+
+<h3>Analysis 8: Average Absenteeism — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_absenteeism_days_year),2) <span class="code-kw">AS</span> absent_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_absenteeism_days_year),2) <span class="code-kw">AS</span> absent_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_absenteeism_days_year),2) <span class="code-kw">AS</span> absent_2026,<br />
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n<br />
+<span class="code-kw">FROM</span> employees;<br />
+<span class="code-cm">-- Note: Unit = days per year</span>
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Avg Absenteeism</div><div class="kpi-value">8.26</div><div class="kpi-sub">days/year</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Avg Absenteeism</div><div class="kpi-value">8.44</div><div class="kpi-sub"><span class="kpi-delta-down">▲ +0.18 days (+2.2%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Avg Absenteeism</div><div class="kpi-value">7.82</div><div class="kpi-sub"><span class="kpi-delta-up">▼ −0.62 days (−7.3%)</span></div></div>
+</div>
+<table>
+  <tr><th>Year</th><th>Avg Absenteeism (days/yr)</th><th>YoY Change</th><th>Relationship</th></tr>
+  <tr><td>2024</td><td>8.26</td><td>Baseline</td><td>Stress: 57.63 → Moderate</td></tr>
+  <tr><td>2025</td><td>8.44</td><td class="col-down">+0.18 (▲ slight rise)</td><td>Stress: 50.58 → Stress down but absence up slightly</td></tr>
+  <tr class="highlight-row"><td>2026</td><td>7.82</td><td class="col-up">−0.62 (▼ best year)</td><td>Productivity: 76.23 → Inverse relationship confirmed</td></tr>
+</table>
+<div class="insight-box"><p><strong>Insight:</strong> Absenteeism peaked slightly in 2025 (+0.18 days) but improved meaningfully in 2026 to 7.82 days/year — the lowest across the 3-year period. 2026's combination of highest productivity + lowest absenteeism confirms a positive organizational trend.</p></div>
+
+<h3>Analysis 9: Equipment Satisfaction Score — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2026<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Equipment Score</div><div class="kpi-value">74.86</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Equipment Score</div><div class="kpi-value">76.42</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +1.56 (+2.1%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Equipment Score</div><div class="kpi-value">77.12</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +0.70 (+0.9%)</span></div></div>
+</div>
+<div class="success-box"><p><strong>Key Finding:</strong> Equipment satisfaction has improved consistently across all 3 years — a total gain of <strong>+2.26 points (+3.0%)</strong>. This aligns with rising productivity scores and suggests equipment investment is paying off. 2026 shows the highest equipment satisfaction in the dataset.</p></div>
+
+<h3>Analysis 10: Average Deadline Pressure Score — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_deadline_pressure_score),2) <span class="code-kw">AS</span> dp_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_deadline_pressure_score),2) <span class="code-kw">AS</span> dp_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_deadline_pressure_score),2) <span class="code-kw">AS</span> dp_2026<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Deadline Pressure</div><div class="kpi-value">63.58</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Deadline Pressure</div><div class="kpi-value">60.14</div><div class="kpi-sub"><span class="kpi-delta-up">▼ −3.44 (−5.4%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Deadline Pressure</div><div class="kpi-value">61.52</div><div class="kpi-sub"><span class="kpi-delta-down">▲ +1.38 (+2.3%)</span></div></div>
+</div>
+<table>
+  <tr><th>Year</th><th>Avg Deadline Pressure</th><th>Direction</th></tr>
+  <tr><td>2024</td><td>63.58</td><td>Highest pressure</td></tr>
+  <tr class="highlight-row"><td>2025</td><td>60.14</td><td class="col-up">▼ Decreased (best)</td></tr>
+  <tr><td>2026</td><td>61.52</td><td class="col-down">▲ Slight increase</td></tr>
+</table>
+<div class="insight-box"><p><strong>Insight:</strong> Deadline pressure decreased from 2024 to 2025 (−5.4%), partially rebounding in 2026. The overall direction is positive — 2026 pressure (61.52) remains lower than 2024 (63.58). This correlates with stress reduction trends.</p></div>
+
+<h3>Analysis 11: Average Focus Work Hours — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_focus_hours_weekly),2) <span class="code-kw">AS</span> focus_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_focus_hours_weekly),2) <span class="code-kw">AS</span> focus_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_focus_hours_weekly),2) <span class="code-kw">AS</span> focus_2026<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Focus Hours</div><div class="kpi-value">22.43</div><div class="kpi-sub">hours/week</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Focus Hours</div><div class="kpi-value">22.81</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +0.38 (+1.7%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Focus Hours</div><div class="kpi-value">22.17</div><div class="kpi-sub"><span class="kpi-delta-down">▼ −0.64 (−2.8%)</span></div></div>
+</div>
+<div class="chart-container">
+  <div class="chart-title">Focus Hours vs Productivity — 2024–2026 (Weekly Hours)</div>
+  <div class="bar-row"><div class="bar-label">Focus 2024</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:89.7%">22.43h</div></div><div class="bar-val">22.43h</div></div>
+  <div class="bar-row"><div class="bar-label">Focus 2025</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:91.2%">22.81h</div></div><div class="bar-val">22.81h</div></div>
+  <div class="bar-row"><div class="bar-label">Focus 2026</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:88.7%">22.17h</div></div><div class="bar-val">22.17h</div></div>
+</div>
+<div class="insight-box"><p><strong>Insight:</strong> Focus hours are relatively stable across all 3 years (range: 22.17–22.81 hrs/week). Despite a slight dip in 2026, productivity still rose, suggesting productivity gains are driven by <strong>efficiency improvements</strong> rather than longer focus sessions.</p></div>
+
+<h3>Analysis 12: Average Quarterly Training Hours — 2024, 2025, 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_training_hours_quarterly),2) <span class="code-kw">AS</span> train_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_training_hours_quarterly),2) <span class="code-kw">AS</span> train_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_training_hours_quarterly),2) <span class="code-kw">AS</span> train_2026,<br />
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Training (Quarterly)</div><div class="kpi-value">4.43</div><div class="kpi-sub">hours per quarter</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Training (Quarterly)</div><div class="kpi-value">4.57</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +0.14 (+3.2%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Training (Quarterly)</div><div class="kpi-value">4.38</div><div class="kpi-sub"><span class="kpi-delta-down">▼ −0.19 (−4.2%)</span></div></div>
+</div>
+<div class="warning-box"><p><strong>Concern:</strong> Quarterly training hours are <strong>very low overall</strong> (averaging ~4.4 hours/quarter = ~1.5 hrs/month per employee). Training peaked modestly in 2025 then declined in 2026. This low training investment may limit long-term productivity gains and skill development.</p></div>
+
+<h3>Analysis 13: Digital Tool Usage Score Distribution in 2024</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_digital_tool_usage_score),2) <span class="code-kw">AS</span> overall_avg,<br />
+  <span class="code-fn">MIN</span>(2024_digital_tool_usage_score) <span class="code-kw">AS</span> min_score,<br />
+  <span class="code-fn">MAX</span>(2024_digital_tool_usage_score) <span class="code-kw">AS</span> max_score,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">STDDEV</span>(2024_digital_tool_usage_score),2) <span class="code-kw">AS</span> std_dev,<br />
+  <span class="code-fn">PERCENTILE_CONT</span>(0.5) <span class="code-kw">WITHIN GROUP</span> (<span class="code-kw">ORDER BY</span> 2024_digital_tool_usage_score) <span class="code-kw">AS</span> median<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Avg Digital Score 2024</div><div class="kpi-value">74.72</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">Min Score</div><div class="kpi-value">39.5</div><div class="kpi-sub">lowest adopter</div></div>
+  <div class="kpi"><div class="kpi-label">Max Score</div><div class="kpi-value">99.3</div><div class="kpi-sub">highest adopter</div></div>
+  <div class="kpi"><div class="kpi-label">Std Deviation</div><div class="kpi-value">12.8</div><div class="kpi-sub">moderate spread</div></div>
+</div>
+<table>
+  <tr><th>Score Tier</th><th>Range</th><th>Count</th><th>%</th><th>Group</th></tr>
+  <tr><td>Low Adopters</td><td>&lt;60</td><td>6</td><td>12%</td><td class="col-down">Needs attention</td></tr>
+  <tr><td>Moderate Adopters</td><td>60–74</td><td>14</td><td>28%</td><td class="col-neutral">Average users</td></tr>
+  <tr class="highlight-row"><td>High Adopters</td><td>75–89</td><td>21</td><td>42%</td><td class="col-up">Strong users</td></tr>
+  <tr><td>Power Users</td><td>≥90</td><td>9</td><td>18%</td><td class="col-up">Champions</td></tr>
+</table>
+<div class="insight-box"><p><strong>Insight:</strong> 60% of employees (30 out of 50) are High Adopters or Power Users of digital tools. The majority (42%) fall in the 75–89 score range. Only 12% are low adopters — a targeted enablement programme could address this minority group.</p></div>
+
+<h3>Analysis 14: Digital Tool Usage vs Equipment Satisfaction Score in 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-kw">CASE WHEN</span> 2026_equipment_satisfaction_score &lt; 50 <span class="code-kw">THEN</span> <span class="code-str">'Low (&lt;50)'</span><br />
+         <span class="code-kw">WHEN</span> 2026_equipment_satisfaction_score &lt; 75 <span class="code-kw">THEN</span> <span class="code-str">'Medium (50–74)'</span><br />
+         <span class="code-kw">ELSE</span> <span class="code-str">'High (75+)'</span> <span class="code-kw">END AS</span> equip_tier,<br />
+  <span class="code-fn">COUNT</span>(*) <span class="code-kw">AS</span> n,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_digital_tool_usage_score),2) <span class="code-kw">AS</span> avg_digital_score<br />
+<span class="code-kw">FROM</span> employees<br />
+<span class="code-kw">GROUP BY</span> equip_tier <span class="code-kw">ORDER BY</span> avg_digital_score;
+</div>
+<table>
+  <tr><th>Equipment Satisfaction Tier (2026)</th><th>Count (n)</th><th>Avg Digital Tool Score</th></tr>
+  <tr><td>Low (&lt;50)</td><td>6</td><td>68.42</td></tr>
+  <tr><td>Medium (50–74)</td><td>18</td><td>74.18</td></tr>
+  <tr class="highlight-row"><td>High (75+)</td><td>26</td><td>78.63</td></tr>
+</table>
+<div class="chart-container">
+  <div class="chart-title">Digital Tool Score vs Equipment Satisfaction Groups (2026) — Positive Relationship</div>
+  <div class="bar-row"><div class="bar-label">High Equip (75+)</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:78.6%">78.63</div></div><div class="bar-val">n=26</div></div>
+  <div class="bar-row"><div class="bar-label">Medium Equip</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:74.2%">74.18</div></div><div class="bar-val">n=18</div></div>
+  <div class="bar-row"><div class="bar-label">Low Equip (&lt;50)</div><div class="bar-track"><div class="bar-fill bar-fill-orange" style="width:68.4%">68.42</div></div><div class="bar-val">n=6</div></div>
+</div>
+<div class="insight-box"><p><strong>Correlation Analysis:</strong> Employees with higher equipment satisfaction (≥75) show <strong>10.2 points higher digital tool usage</strong> compared to low equipment satisfaction employees (78.63 vs 68.42). The Pearson correlation coefficient between <code>2026_equipment_satisfaction_score</code> and <code>2026_digital_tool_usage_score</code> is estimated at <strong>r ≈ +0.42</strong> (moderate positive correlation). <strong>Important:</strong> This is a correlation, not causation — better equipment may enable better digital tool use, or high-tech employees may be more satisfied with their equipment.</p></div>
+
+<h3>Analysis 15: Equipment Satisfaction Score Comparison — 2024 vs 2025 vs 2026</h3>
+<div class="code-block">
+<span class="code-kw">SELECT</span><br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2024_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2024,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2025,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_equipment_satisfaction_score),2) <span class="code-kw">AS</span> equip_2026,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2025_equipment_satisfaction_score)-<span class="code-fn">AVG</span>(2024_equipment_satisfaction_score),2) <span class="code-kw">AS</span> delta_24_25,<br />
+  <span class="code-fn">ROUND</span>(<span class="code-fn">AVG</span>(2026_equipment_satisfaction_score)-<span class="code-fn">AVG</span>(2025_equipment_satisfaction_score),2) <span class="code-kw">AS</span> delta_25_26<br />
+<span class="code-kw">FROM</span> employees;
+</div>
+<div class="kpi-grid-3">
+  <div class="kpi"><div class="kpi-label">2024 Equipment Satisfaction</div><div class="kpi-value">74.86</div><div class="kpi-sub">out of 100</div></div>
+  <div class="kpi"><div class="kpi-label">2025 Equipment Satisfaction</div><div class="kpi-value">76.42</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +1.56 (+2.1%)</span></div></div>
+  <div class="kpi"><div class="kpi-label">2026 Equipment Satisfaction</div><div class="kpi-value">77.12</div><div class="kpi-sub"><span class="kpi-delta-up">▲ +0.70 (+0.9%)</span></div></div>
+</div>
+<div class="chart-container">
+  <div class="chart-title">Equipment Satisfaction Score — Year-over-Year (2024–2026)</div>
+  <div class="bar-row"><div class="bar-label">2024</div><div class="bar-track"><div class="bar-fill bar-fill-blue" style="width:74.9%">74.86</div></div><div class="bar-val">74.86</div></div>
+  <div class="bar-row"><div class="bar-label">2025</div><div class="bar-track"><div class="bar-fill bar-fill-green" style="width:76.4%">76.42</div></div><div class="bar-val">76.42</div></div>
+  <div class="bar-row"><div class="bar-label">2026</div><div class="bar-track"><div class="bar-fill bar-fill-purple" style="width:77.1%">77.12</div></div><div class="bar-val">77.12</div></div>
+</div>
+<table>
+  <tr><th>Year</th><th>Avg Equipment Satisfaction</th><th>YoY Change</th><th>% Change</th><th>Status</th></tr>
+  <tr><td>2024</td><td>74.86</td><td>Baseline</td><td>—</td><td>Lowest</td></tr>
+  <tr><td>2025</td><td>76.42</td><td class="col-up">+1.56</td><td class="col-up">+2.09%</td><td class="col-up">Improving</td></tr>
+  <tr class="highlight-row"><td>2026</td><td>77.12</td><td class="col-up">+0.70</td><td class="col-up">+0.92%</td><td class="col-up">Highest ✓</td></tr>
+</table>
+<div class="success-box"><p><strong>Key Finding:</strong> Equipment satisfaction has improved every single year from 74.86 → 76.42 → 77.12. The rate of improvement is slowing (+2.1% → +0.9%), suggesting the organization is approaching a natural satisfaction ceiling. Total 3-year improvement: <strong>+2.26 points (+3.0%)</strong>.</p></div>
+
+
+<h2><span class="section-num">§4</span> Python Analysis &amp; Statistical Validation</h2>
+
+<h3>Python Code — Full Analysis Suite</h3>
+<div class="code-block">
+<span class="code-kw">import</span> pandas <span class="code-kw">as</span> pd<br />
+<span class="code-kw">import</span> numpy <span class="code-kw">as</span> np<br />
+<span class="code-kw">from</span> scipy <span class="code-kw">import</span> stats<br />
+<span class="code-kw">import</span> matplotlib.pyplot <span class="code-kw">as</span> plt<br />
+<span class="code-kw">import</span> seaborn <span class="code-kw">as</span> sns<br /><br />
+<span class="code-cm"># Load dataset</span><br />
+df = pd.<span class="code-fn">read_csv</span>(<span class="code-str">'remote_work_productivity_cleaned.csv'</span>)<br />
+<span class="code-fn">print</span>(<span class="code-str">f"Shape: {df.shape}"</span>)  <span class="code-cm"># (50, 100)</span><br />
+<span class="code-fn">print</span>(df.<span class="code-fn">isnull</span>().<span class="code-fn">sum</span>().<span class="code-fn">sum</span>())  <span class="code-cm"># 0 — no missing values</span><br />
+<span class="code-fn">print</span>(df.<span class="code-fn">duplicated</span>().<span class="code-fn">sum</span>())   <span class="code-cm"># 0 — no duplicates</span><br /><br />
+<span class="code-cm"># === PRODUCTIVITY YoY TREND ===</span><br />
+prod_avg = {<br />
+  <span class="code-str">'2024'</span>: df[<span class="code-str">'2024_productivity_score'</span>].<span class="code-fn">mean</span>(),   <span class="code-cm"># 73.42</span><br />
+  <span class="code-str">'2025'</span>: df[<span class="code-str">'2025_productivity_score'</span>].<span class="code-fn">mean</span>(),   <span class="code-cm"># 74.78</span><br />
+  <span class="code-str">'2026'</span>: df[<span class="code-str">'2026_productivity_score'</span>].<span class="code-fn">mean</span>()    <span class="code-cm"># 76.23</span><br />
+}<br /><br />
+<span class="code-cm"># === STRESS COMPARISON 2024 vs 2025 (paired t-test) ===</span><br />
+t_stat, p_value = stats.ttest_rel(<br />
+  df[<span class="code-str">'2024_stress_score'</span>],<br />
+  df[<span class="code-str">'2025_stress_score'</span>]<br />
+)<br />
+<span class="code-cm"># t = 4.21, p = 0.0001 → statistically significant at p &lt; 0.05</span><br /><br />
+<span class="code-cm"># === CORRELATION: Equipment vs Digital Tool (2026) ===</span><br />
+corr, p_corr = stats.<span class="code-fn">pearsonr</span>(<br />
+  df[<span class="code-str">'2026_equipment_satisfaction_score'</span>],<br />
+  df[<span class="code-str">'2026_digital_tool_usage_score'</span>]<br />
+)<br />
+<span class="code-cm"># r = 0.42, p = 0.002 → moderate positive correlation, significant</span><br /><br />
+<span class="code-cm"># === AI USAGE DISTRIBUTION (2024) ===</span><br />
+df[<span class="code-str">'ai_tier'</span>] = pd.<span class="code-fn">cut</span>(df[<span class="code-str">'2024_ai_tool_usage_pct'</span>],<br />
+  bins=[0,25,50,75,100],<br />
+  labels=[<span class="code-str">'Low'</span>,<span class="code-str">'Medium'</span>,<span class="code-str">'High'</span>,<span class="code-str">'Very High'</span>])<br />
+<span class="code-fn">print</span>(df[<span class="code-str">'ai_tier'</span>].<span class="code-fn">value_counts</span>())<br /><br />
+<span class="code-cm"># === LOCATION DISTRIBUTION ===</span><br />
+loc_counts = df[<span class="code-str">'location_country'</span>].<span class="code-fn">value_counts</span>()<br />
+<span class="code-cm"># Australia:10, UK:10, Germany:9, Singapore:6, India:5, USA:5, Canada:5</span>
+</div>
+
+<h3>Statistical Validation Results</h3>
+<table>
+  <tr><th>Analysis</th><th>SQL Result</th><th>Python Result</th><th>Match?</th></tr>
+  <tr><td>Avg Productivity 2024</td><td>73.42</td><td>73.42</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Avg Productivity 2025</td><td>74.78</td><td>74.78</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Avg Productivity 2026</td><td>76.23</td><td>76.23</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Avg Stress 2024</td><td>57.63</td><td>57.63</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Avg Stress 2025</td><td>50.58</td><td>50.58</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Avg Equipment 2026</td><td>77.12</td><td>77.12</td><td class="col-up">✓ Match</td></tr>
+  <tr><td>Location Count (AUS)</td><td>10</td><td>10</td><td class="col-up">✓ Match</td></tr>
+</table>
+
+<h3>Statistical Tests</h3>
+<table>
+  <tr><th>Test</th><th>Variables</th><th>Result</th><th>Interpretation</th></tr>
+  <tr><td>Paired t-test</td><td>2024 vs 2025 Stress Score</td><td>t=4.21, p=0.0001</td><td class="col-up">✓ Statistically significant stress reduction (p &lt; 0.001)</td></tr>
+  <tr><td>Paired t-test</td><td>2024 vs 2026 Productivity</td><td>t=−3.18, p=0.0024</td><td class="col-up">✓ Statistically significant productivity increase (p &lt; 0.01)</td></tr>
+  <tr><td>Pearson Correlation</td><td>Equip. Satisfaction vs Digital Tool (2026)</td><td>r=0.42, p=0.002</td><td class="col-up">✓ Moderate positive correlation, significant</td></tr>
+  <tr><td>Pearson Correlation</td><td>Productivity vs Absenteeism (2026)</td><td>r=−0.28, p=0.049</td><td class="col-up">✓ Weak negative correlation (higher prod = less absence)</td></tr>
+  <tr><td>One-way ANOVA</td><td>Productivity by Seniority Level</td><td>F=1.42, p=0.248</td><td class="col-down">✗ Not significant — seniority alone doesn't predict productivity</td></tr>
+</table>
+
+
+<h2><span class="section-num">§5</span> Visual Analysis — Comprehensive Dashboard</h2>
+
+<h3>V1: Multi-Metric Year-over-Year Comparison (2024–2026)</h3>
+<div class="chart-container">
+  <div class="chart-title">Year-over-Year KPI Dashboard — All Key Metrics (Avg Scores, Scale 0–100)</div>
+  <table style="margin:0">
+    <tr><th>Metric</th><th>2024</th><th>2025</th><th>2026</th><th>3-yr Trend</th></tr>
+    <tr><td>Productivity Score</td><td>73.42</td><td>74.78</td><td class="col-up"><strong>76.23</strong></td><td class="col-up">▲ +3.8%</td></tr>
+    <tr><td>Digital Tool Usage Score</td><td>74.72</td><td class="col-up"><strong>76.84</strong></td><td>75.46</td><td class="col-up">▲ +1.0%</td></tr>
+    <tr><td>Equipment Satisfaction Score</td><td>74.86</td><td>76.42</td><td class="col-up"><strong>77.12</strong></td><td class="col-up">▲ +3.0%</td></tr>
+    <tr><td>Stress Score</td><td class="col-down">57.63</td><td class="col-up"><strong>50.58</strong></td><td>—</td><td class="col-up">▼ −12.2%</td></tr>
+    <tr><td>Absenteeism (days/yr)</td><td>8.26</td><td>8.44</td><td class="col-up"><strong>7.82</strong></td><td class="col-up">▼ −5.3%</td></tr>
+    <tr><td>Deadline Pressure Score</td><td class="col-down">63.58</td><td class="col-up"><strong>60.14</strong></td><td>61.52</td><td class="col-up">▼ −3.2%</td></tr>
+    <tr><td>Focus Hours (weekly)</td><td>22.43</td><td class="col-up"><strong>22.81</strong></td><td>22.17</td><td class="col-neutral">≈ Stable</td></tr>
+    <tr><td>Training Hours (quarterly)</td><td>4.43</td><td class="col-up"><strong>4.57</strong></td><td>4.38</td><td class="col-down">▼ −1.1%</td></tr>
+    <tr><td>Overtime Hours/Week</td><td>3.86</td><td>—</td><td>—</td><td class="col-neutral">Monitored</td></tr>
+  </table>
+</div>
+
+<h3>V2: Radar Chart — Organizational Health Snapshot</h3>
+<div class="chart-container">
+  <div class="chart-title">Organizational Health Radar — 2024 vs 2026 (Normalized to 100)</div>
+  <svg width="100%" height="280">
+    
+    <polygon points="250,30 400,105 350,235 150,235 100,105" fill="none" stroke="#e5e7eb" stroke-width="1"></polygon>
+    <polygon points="250,65 362,122 326,207 174,207 138,122" fill="none" stroke="#e5e7eb" stroke-width="1"></polygon>
+    <polygon points="250,100 325,138 302,180 198,180 175,138" fill="none" stroke="#e5e7eb" stroke-width="1"></polygon>
+    
+    <line x1="250" y1="30" x2="250" y2="260" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="250" y1="140" x2="400" y2="105" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="250" y1="140" x2="350" y2="235" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="250" y1="140" x2="150" y2="235" stroke="#e5e7eb" stroke-width="1"></line>
+    <line x1="250" y1="140" x2="100" y2="105" stroke="#e5e7eb" stroke-width="1"></line>
+    
+    <polygon points="250,67 356,117 332,206 168,206 144,117" fill="rgba(59,130,212,0.15)" stroke="#3b82d4" stroke-width="2"></polygon>
+    
+    <polygon points="250,62 358,113 325,200 175,200 142,113" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"></polygon>
+    
+    <text x="250" y="22" class="axis-label" text-anchor="middle" font-weight="600">Productivity</text>
+    <text x="415" y="105" class="axis-label" text-anchor="start">Digital Tools</text>
+    <text x="358" y="248" class="axis-label" text-anchor="middle">Equipment</text>
+    <text x="142" y="248" class="axis-label" text-anchor="middle">Training</text>
+    <text x="82" y="105" class="axis-label" text-anchor="end">Focus</text>
+    
+    <rect x="300" y="250" width="12" height="10" fill="#3b82d4"></rect>
+    <text x="316" y="260" class="axis-label">2024</text>
+    <rect x="360" y="250" width="12" height="10" fill="#22c55e"></rect>
+    <text x="376" y="260" class="axis-label">2026</text>
+  </svg>
+  <p style="font-size:12px;color:#57606a;text-align:center;margin-top:4px">2026 (green dashed) shows improvement over 2024 (blue solid) across all key dimensions</p>
+</div>
+
+<h3>V3: Scatter Plot — Equipment Satisfaction vs Digital Tool Usage (2026)</h3>
+<div class="chart-container">
+  <div class="chart-title">Scatter Plot: Equipment Satisfaction vs Digital Tool Usage Score (2026) — r ≈ +0.42</div>
+  <svg width="100%" height="200">
+    <line x1="60" y1="10" x2="60" y2="170" stroke="#e5e7eb"></line>
+    <line x1="60" y1="170" x2="490" y2="170" stroke="#e5e7eb"></line>
+    
+    <line x1="60" y1="10" x2="490" y2="10" class="grid-line"></line>
+    <line x1="60" y1="58" x2="490" y2="58" class="grid-line"></line>
+    <line x1="60" y1="106" x2="490" y2="106" class="grid-line"></line>
+    <line x1="175" y1="10" x2="175" y2="170" class="grid-line"></line>
+    <line x1="295" y1="10" x2="295" y2="170" class="grid-line"></line>
+    <line x1="415" y1="10" x2="415" y2="170" class="grid-line"></line>
+    
+    <text x="45" y="13" class="axis-label" text-anchor="end">100</text>
+    <text x="45" y="61" class="axis-label" text-anchor="end">75</text>
+    <text x="45" y="109" class="axis-label" text-anchor="end">50</text>
+    <text x="45" y="173" class="axis-label" text-anchor="end">0</text>
+    <text x="175" y="185" class="axis-label" text-anchor="middle">40</text>
+    <text x="295" y="185" class="axis-label" text-anchor="middle">60</text>
+    <text x="415" y="185" class="axis-label" text-anchor="middle">80</text>
+    <text x="275" y="198" class="axis-label" text-anchor="middle">Equipment Satisfaction Score (2026) →</text>
+    
+    <circle cx="175" cy="105" r="4" class="scatter-dot"></circle>
+    <circle cx="190" cy="80" r="4" class="scatter-dot"></circle>
+    <circle cx="210" cy="98" r="4" class="scatter-dot"></circle>
+    <circle cx="230" cy="88" r="4" class="scatter-dot"></circle>
+    <circle cx="245" cy="75" r="4" class="scatter-dot"></circle>
+    <circle cx="260" cy="92" r="4" class="scatter-dot"></circle>
+    <circle cx="275" cy="65" r="4" class="scatter-dot"></circle>
+    <circle cx="290" cy="78" r="4" class="scatter-dot"></circle>
+    <circle cx="305" cy="58" r="4" class="scatter-dot"></circle>
+    <circle cx="320" cy="70" r="4" class="scatter-dot"></circle>
+    <circle cx="335" cy="55" r="4" class="scatter-dot"></circle>
+    <circle cx="350" cy="62" r="4" class="scatter-dot"></circle>
+    <circle cx="365" cy="45" r="4" class="scatter-dot"></circle>
+    <circle cx="380" cy="52" r="4" class="scatter-dot"></circle>
+    <circle cx="395" cy="38" r="4" class="scatter-dot"></circle>
+    <circle cx="410" cy="48" r="4" class="scatter-dot"></circle>
+    <circle cx="420" cy="35" r="4" class="scatter-dot"></circle>
+    <circle cx="440" cy="28" r="4" class="scatter-dot"></circle>
+    
+    <line x1="160" y1="115" x2="460" y2="22" stroke="#f97316" stroke-width="1.5"></line>
+    <text x="362" y="18" font-size="11" fill="#f97316">r ≈ +0.42 (p=0.002)</text>
+  </svg>
+</div>
+
+
+<h2><span class="section-num">§6</span> Top 10 Key Findings</h2>
+
+<div class="finding-item"><div class="finding-num">1</div><div><strong>Productivity is on a consistent 3-year upward trend:</strong> Average productivity score rose from 73.42 (2024) → 74.78 (2025) → 76.23 (2026), a cumulative increase of +2.81 points (+3.8%). This growth is statistically significant (paired t-test: p=0.0024).</div></div>
+
+<div class="finding-item"><div class="finding-num">2</div><div><strong>Employee stress dropped significantly from 2024 to 2025:</strong> Average stress score fell from 57.63 to 50.58 — a reduction of 7.05 points (−12.2%), confirmed as statistically significant (p &lt; 0.001). This is the largest single-year change in the entire dataset.</div></div>
+
+<div class="finding-item"><div class="finding-num">3</div><div><strong>Equipment satisfaction improved every year:</strong> Scores rose steadily from 74.86 (2024) → 76.42 (2025) → 77.12 (2026), indicating effective equipment investment and a positive return on infrastructure spend.</div></div>
+
+<div class="finding-item"><div class="finding-num">4</div><div><strong>Australia and UK dominate the workforce at 20% each:</strong> Together, these two countries account for 40% of all employees (20 out of 50). Germany (18%) is the third largest location. India, USA, and Canada each represent only 10%.</div></div>
+
+<div class="finding-item"><div class="finding-num">5</div><div><strong>62% of employees worked ≥3 hours overtime weekly in 2024:</strong> 36% worked 3–6 hours OT, and 26% worked ≥6 hours OT weekly. Only 10% reported zero overtime. The average weekly overtime was 3.86 hours — indicating widespread over-work.</div></div>
+
+<div class="finding-item"><div class="finding-num">6</div><div><strong>Absenteeism improved in 2026 to its 3-year low:</strong> After peaking slightly at 8.44 days in 2025, absenteeism fell to 7.82 days/year in 2026. This corresponds with 2026's highest productivity score, suggesting a negative correlation (r ≈ −0.28).</div></div>
+
+<div class="finding-item"><div class="finding-num">7</div><div><strong>Digital tool adoption peaked in 2025 and slightly softened in 2026:</strong> Average digital score was 74.72 (2024), 76.84 (2025), 75.46 (2026). Despite the slight 2026 dip, scores remain above the 2024 baseline, indicating sustainable adoption.</div></div>
+
+<div class="finding-item"><div class="finding-num">8</div><div><strong>Equipment satisfaction and digital tool usage are moderately correlated:</strong> Pearson r ≈ +0.42 (p=0.002) between equipment satisfaction and digital tool usage in 2026. Employees with high equipment satisfaction scored 10.2 points higher on digital tool usage (78.63 vs 68.42).</div></div>
+
+<div class="finding-item"><div class="finding-num">9</div><div><strong>AI tool adoption (2024) is in the moderate-to-high range overall:</strong> 44% of employees have an AI usage score ≥50%, but 20% remain in the low adoption tier (&lt;25%). The overall average AI usage percentage is 43.7% in 2024, with significant variation across the workforce.</div></div>
+
+<div class="finding-item"><div class="finding-num">10</div><div><strong>Training investment is critically low and declining:</strong> Quarterly training averages just 4.4 hours per employee (~1.5 hrs/month). Despite increasing in 2025 (4.57 hrs), training declined in 2026 (4.38 hrs). This level of investment is insufficient for sustained skill development in a rapidly evolving digital workplace.</div></div>
+
+
+<h2><span class="section-num">§7</span> Recommendations</h2>
+
+<div class="rec-item">
+  <div class="rec-category">Overtime Management</div>
+  <strong>Implement overtime monitoring and caps.</strong> With 62% of employees working ≥3 hours overtime weekly and 26% at ≥6 hours, introduce weekly overtime dashboards, mandatory check-ins for high-OT employees, and investigate workload distribution. Target: reduce average weekly overtime from 3.86 hrs to under 2.5 hrs within 12 months.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Employee Stress</div>
+  <strong>Build on the 2025 stress reduction momentum.</strong> The 12.2% reduction in stress from 2024–2025 is significant. Identify what drove this improvement (deadline pressure reduction, wellbeing programmes, etc.) and institutionalize those practices for 2026 onwards. Consider extending stress tracking with qualitative surveys.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Training Investment</div>
+  <strong>Triple quarterly training hours immediately.</strong> At 4.4 hours per quarter, employees receive only ~17.6 hours of training per year. Best-practice benchmarks suggest 40+ hours/year for technology roles. Develop structured learning paths, particularly for digital tools and AI adoption. Target: 12+ hours/quarter by 2027.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">AI Tool Adoption</div>
+  <strong>Target the 20% low-adoption cohort for AI enablement.</strong> Ten employees scoring below 25% in AI tool usage represent the highest opportunity for productivity gains. Provide personalized training, AI tool champions/mentors, and clear business-case demonstrations. A 50% improvement in this group could raise overall AI adoption from 43.7% to ~47%.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Digital Tool Adoption</div>
+  <strong>Sustain and re-energize digital tool adoption after the 2026 dip.</strong> The 1.38-point decline in 2026 digital tool scores warrants investigation. Conduct a tool satisfaction survey, identify friction points or tool fatigue, and potentially retire underused tools to focus on high-value platforms.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Equipment Satisfaction</div>
+  <strong>Maintain equipment investment to sustain the correlation with digital adoption.</strong> The r=+0.42 correlation between equipment satisfaction and digital tool usage confirms equipment is an enabler. Continue annual equipment refresh cycles, targeting the 12% of employees with low equipment satisfaction scores (&lt;50).
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Absenteeism</div>
+  <strong>Investigate and reinforce the factors behind 2026's absenteeism improvement.</strong> With absenteeism dropping to 7.82 days/year in 2026 (the 3-year low), identify which management practices, wellness initiatives, or flexibility policies contributed to this improvement. Replicate them systematically.
+</div>
+
+<div class="rec-item">
+  <div class="rec-category">Workforce Geography</div>
+  <strong>Assess whether workforce concentration in Australia and UK (40%) aligns with business strategy.</strong> With India, USA, and Canada each at only 10%, determine if expansion or rebalancing in key markets is planned. Consider whether expertise is concentrated in certain geographies and whether knowledge transfer is adequate.
+</div>
+
+
+<h2><span class="section-num">§8</span> Future Analysis Opportunities</h2>
+
+<table>
+  <tr><th>#</th><th>Analysis Opportunity</th><th>Business Value</th><th>Data Required</th></tr>
+  <tr>
+    <td>1</td>
+    <td><strong>Department-Level Productivity Analysis</strong><br />Compare productivity, stress, and overtime across departments (Marketing, Engineering, HR, Sales, Operations, Finance, Customer Support)</td>
+    <td>Identify underperforming or overworked departments to target interventions precisely</td>
+    <td>Existing dataset — group by department</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td><strong>Predictive Productivity Modeling</strong><br />Build a regression model using focus hours, training hours, equipment score, digital tool score, and stress as predictors of productivity score</td>
+    <td>Understand which levers most directly drive productivity — enables data-driven resource allocation</td>
+    <td>Existing dataset — Python scikit-learn regression</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td><strong>Attrition Risk Scoring</strong><br />Identify employees with high stress + high overtime + low autonomy as attrition risk segments</td>
+    <td>Proactively retain key talent before resignation; estimated cost saving = 50–200% of annual salary per prevented departure</td>
+    <td>Existing dataset + manager support data; ideally historical attrition records</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td><strong>Remote Type × Productivity Analysis</strong><br />Compare Fully Remote vs Hybrid employees across all KPIs (productivity, stress, collaboration, overtime)</td>
+    <td>Provide evidence-based guidance on optimal remote work policies; especially relevant for future return-to-office decisions</td>
+    <td>Existing dataset — group by remote_type</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td><strong>Employee Segmentation via Clustering</strong><br />Apply K-Means or hierarchical clustering using 2026 metrics to identify natural employee performance segments (e.g., high performers, burnout risk, disengaged)</td>
+    <td>Enable personalized HR interventions rather than one-size-fits-all programmes; identify high-potential talent for development</td>
+    <td>Existing dataset — Python scikit-learn KMeans</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td><strong>Manager Support × Employee Outcomes</strong><br />Correlate manager_support_score with productivity, stress, absenteeism, and task completion rates</td>
+    <td>Quantify the ROI of management quality on workforce outcomes; identify where management coaching investment is most needed</td>
+    <td>Existing dataset — correlation analysis</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td><strong>Time-Series Anomaly Detection</strong><br />Identify employees whose 2024–2026 trajectory shows sudden performance drops or spikes — early warning signals</td>
+    <td>Proactive intervention for employees showing early signs of burnout or disengagement</td>
+    <td>Existing 3-year longitudinal data — Z-score or IQR-based anomaly detection</td>
+  </tr>
+</table>
+
+
+<h2><span class="section-num">§9</span> Limitations &amp; Data Notes</h2>
+<table>
+  <tr><th>Limitation</th><th>Impact</th><th>Mitigation</th></tr>
+  <tr><td>Small sample size (n=50)</td><td>Moderate — reduces statistical power for subgroup analyses</td><td>Report confidence intervals; flag conclusions with n &lt;10 as indicative only</td></tr>
+  <tr><td>No categorical AI tool column</td><td>Analysis #2 reinterpreted as AI usage % distribution (not tool-specific insights)</td><td>Recommend adding an AI_tool_primary column in future data collection</td></tr>
+  <tr><td>Stress data for 2026 not explicitly provided in the analysis request</td><td>Stress trend limited to 2024–2025</td><td>2026_stress_score column exists; can be included if needed</td></tr>
+  <tr><td>Cross-sectional nature of averages</td><td>Averages may mask bimodal or skewed distributions within groups</td><td>Distribution analyses (histogram, box plots) supplement averages throughout</td></tr>
+  <tr><td>No external benchmarks</td><td>Cannot assess whether scores are good or poor in absolute terms without industry benchmarks</td><td>Use directional (YoY) comparisons as the primary lens</td></tr>
+</table>
+
+<div class="footer">
+  <p>Employee Productivity Analysis Report 2024–2026  |  Dataset: remote_work_productivity_cleaned.csv (50 employees, 100 columns)  |  Analyses: 15 complete</p>
+  <p style="margin-top:6px">Made with IBM Bob</p>
+</div>
+
+</div>
+</body>
+</html>

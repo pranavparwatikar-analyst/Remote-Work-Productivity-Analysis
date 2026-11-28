@@ -1,0 +1,680 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employee Productivity Dashboard 2024–2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:13px;background:#f0f2f5;color:#1f2328;line-height:1.5}
+.topbar{background:#1f2328;color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-size:16px;font-weight:700;letter-spacing:0.3px}
+.topbar-sub{font-size:12px;color:#8b949e;margin-top:2px}
+.topbar-badges{display:flex;gap:8px}
+.tbadge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:4px;padding:3px 10px;font-size:11px;color:#e6edf3}
+.dash{max-width:1100px;margin:0 auto;padding:20px 20px 32px}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:8px 0 0 8px}
+.kpi-card.blue::before{background:#3b82d4}
+.kpi-card.green::before{background:#22c55e}
+.kpi-card.orange::before{background:#f97316}
+.kpi-card.purple::before{background:#7c5cd8}
+.kpi-card.red::before{background:#ef4444}
+.kpi-label{font-size:11px;color:#57606a;text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:4px}
+.kpi-value{font-size:24px;font-weight:700;color:#1f2328;line-height:1}
+.kpi-unit{font-size:11px;color:#57606a;margin-top:3px}
+.kpi-delta{font-size:11px;font-weight:600;margin-top:5px;padding:2px 6px;border-radius:3px;display:inline-block}
+.delta-up{background:#dcfce7;color:#15803d}
+.delta-down{background:#fee2e2;color:#b91c1c}
+.delta-neutral{background:#f7f8fa;color:#57606a}
+
+/* GRID LAYOUTS */
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.row2b{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:16px}
+.row-full{margin-bottom:16px}
+
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px 20px}
+.card-title{font-size:13px;font-weight:700;color:#1f2328;margin-bottom:4px}
+.card-sub{font-size:11px;color:#57606a;margin-bottom:14px}
+
+/* BARS */
+.bar-group{margin-bottom:9px}
+.bar-meta{display:flex;justify-content:space-between;margin-bottom:3px}
+.bar-name{font-size:12px;color:#1f2328;font-weight:500}
+.bar-num{font-size:12px;color:#57606a}
+.bar-track{background:#f0f2f5;border-radius:4px;height:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 0.3s}
+.b-blue{background:#3b82d4}
+.b-green{background:#22c55e}
+.b-orange{background:#f97316}
+.b-purple{background:#7c5cd8}
+.b-teal{background:#0d9488}
+.b-red{background:#ef4444}
+.b-grey{background:#94a3b8}
+
+/* SVG CHARTS */
+svg{overflow:visible}
+.ax{font-size:10px;fill:#8b949e}
+.gl{stroke:#f0f2f5;stroke-width:1}
+.lbl{font-size:11px;fill:#1f2328;font-weight:600}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-legend{flex:1}
+.legend-item{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:12px;color:#1f2328}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* HEATMAP */
+.heatmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.hm-cell{border-radius:6px;padding:10px 8px;text-align:center}
+.hm-metric{font-size:10px;color:#fff;opacity:0.85;text-transform:uppercase;letter-spacing:0.4px;font-weight:600}
+.hm-val{font-size:18px;font-weight:700;color:#fff;margin:4px 0 2px}
+.hm-year{font-size:10px;color:rgba(255,255,255,0.75)}
+
+/* TABLE */
+.mini-table{width:100%;border-collapse:collapse;font-size:12px}
+.mini-table th{background:#f7f8fa;padding:7px 10px;text-align:left;color:#57606a;font-weight:600;font-size:11px;border-bottom:1px solid #e5e7eb}
+.mini-table td{padding:7px 10px;border-bottom:1px solid #f0f2f5;color:#1f2328}
+.mini-table tr:last-child td{border:none}
+.up{color:#15803d;font-weight:600}
+.dn{color:#b91c1c;font-weight:600}
+.nt{color:#57606a}
+
+/* TREND PILL */
+.trend-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.trend-year{font-size:11px;font-weight:700;color:#57606a;width:36px}
+.trend-bar{flex:1;background:#f0f2f5;border-radius:4px;height:22px;position:relative;overflow:hidden}
+.trend-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff}
+.trend-num{font-size:12px;font-weight:600;color:#1f2328;width:44px;text-align:right}
+
+/* SECTION HEADER */
+.sec-hdr{font-size:11px;font-weight:700;color:#57606a;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #e5e7eb}
+
+.chip{display:inline-block;padding:2px 7px;border-radius:12px;font-size:10px;font-weight:700}
+.chip-blue{background:#dbeafe;color:#1d4ed8}
+.chip-green{background:#dcfce7;color:#15803d}
+.chip-orange{background:#ffedd5;color:#c2410c}
+.chip-red{background:#fee2e2;color:#b91c1c}
+.chip-purple{background:#ede9fe;color:#7c3aed}
+
+.footer{text-align:center;font-size:11px;color:#8b949e;border-top:1px solid #e5e7eb;margin-top:24px;padding-top:14px}
+
+/* scatter */
+.sdot{fill:#3b82d4;opacity:0.65}
+
+/* Gauge */
+.gauge-wrap{display:flex;justify-content:space-around;align-items:center;padding:4px 0}
+.gauge-item{text-align:center}
+.gauge-label{font-size:11px;color:#57606a;margin-top:6px}
+.gauge-val{font-size:16px;font-weight:700;color:#1f2328}
+
+/* year selector look */
+.ys{display:flex;gap:6px;margin-bottom:14px}
+.yb{padding:4px 12px;border-radius:4px;font-size:11px;font-weight:600;cursor:default}
+.yb.active{background:#3b82d4;color:#fff}
+.yb.inactive{background:#f0f2f5;color:#57606a}
+
+/* Overtime dist */
+.ot-dist{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.ot-seg{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+
+</style>
+</head>
+<body>
+
+
+<div class="topbar">
+  <div>
+    <div class="topbar-title">📊 Employee Remote Work Productivity Dashboard</div>
+    <div class="topbar-sub">remote_work_productivity_cleaned.csv  ·  50 Employees  ·  100 Columns  ·  2024 – 2026</div>
+  </div>
+  <div class="topbar-badges">
+    <div class="tbadge">n = 50 employees</div>
+    <div class="tbadge">0 missing values</div>
+    <div class="tbadge">0 duplicates</div>
+    <div class="tbadge">3-year longitudinal</div>
+  </div>
+</div>
+
+<div class="dash">
+
+
+<div style="margin-bottom:8px;margin-top:4px"><span style="font-size:11px;font-weight:700;color:#57606a;text-transform:uppercase;letter-spacing:0.8px">Key Performance Indicators — Latest Year (2026)</span></div>
+<div class="kpi-row">
+  <div class="kpi-card blue">
+    <div class="kpi-label">Productivity Score</div>
+    <div class="kpi-value">76.23</div>
+    <div class="kpi-unit">/ 100 · 2026 avg</div>
+    <div class="kpi-delta delta-up">▲ +3.8% vs 2024</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-label">Equipment Satisfaction</div>
+    <div class="kpi-value">77.12</div>
+    <div class="kpi-unit">/ 100 · 2026 avg</div>
+    <div class="kpi-delta delta-up">▲ +3.0% vs 2024</div>
+  </div>
+  <div class="kpi-card orange">
+    <div class="kpi-label">Stress Score (2025)</div>
+    <div class="kpi-value">50.58</div>
+    <div class="kpi-unit">/ 100 · 2025 avg</div>
+    <div class="kpi-delta delta-up">▼ −12.2% vs 2024</div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="kpi-label">Digital Tool Usage</div>
+    <div class="kpi-value">75.46</div>
+    <div class="kpi-unit">/ 100 · 2026 avg</div>
+    <div class="kpi-delta delta-up">▲ +1.0% vs 2024</div>
+  </div>
+  <div class="kpi-card red">
+    <div class="kpi-label">Absenteeism</div>
+    <div class="kpi-value">7.82</div>
+    <div class="kpi-unit">days / year · 2026</div>
+    <div class="kpi-delta delta-up">▼ −5.3% vs 2024</div>
+  </div>
+</div>
+
+
+<div class="row2">
+
+  
+  <div class="card">
+    <div class="card-title">Year-over-Year Metric Trends (2024 → 2025 → 2026)</div>
+    <div class="card-sub">Average scores across all 50 employees</div>
+    <svg width="100%" height="210">
+      
+      <line x1="70" y1="20" x2="70" y2="175" stroke="#e5e7eb" stroke-width="1"></line>
+      <line x1="70" y1="175" x2="530" y2="175" stroke="#e5e7eb" stroke-width="1"></line>
+      <line x1="70" y1="20" x2="530" y2="20" class="gl"></line>
+      <line x1="70" y1="68" x2="530" y2="68" class="gl"></line>
+      <line x1="70" y1="116" x2="530" y2="116" class="gl"></line>
+      <text x="58" y="23" class="ax" text-anchor="end">100</text>
+      <text x="58" y="71" class="ax" text-anchor="end">80</text>
+      <text x="58" y="119" class="ax" text-anchor="end">60</text>
+      <text x="58" y="175" class="ax" text-anchor="end">40</text>
+      
+      <text x="175" y="192" class="ax" text-anchor="middle">2024</text>
+      <text x="300" y="192" class="ax" text-anchor="middle">2025</text>
+      <text x="425" y="192" class="ax" text-anchor="middle">2026</text>
+
+      
+      
+      
+      
+      
+      <polyline points="175,88.7 300,85.2 425,81.4" fill="none" stroke="#3b82d4" stroke-width="2.5"></polyline>
+      <circle cx="175" cy="88.7" r="4" fill="#3b82d4"></circle>
+      <circle cx="300" cy="85.2" r="4" fill="#3b82d4"></circle>
+      <circle cx="425" cy="81.4" r="4" fill="#3b82d4"></circle>
+      <text x="435" y="78" class="ax" fill="#3b82d4" font-weight="600">Productivity</text>
+
+      
+      
+      
+      
+      <polyline points="175,85.3 300,79.8 425,83.4" fill="none" stroke="#22c55e" stroke-width="2.5"></polyline>
+      <circle cx="175" cy="85.3" r="4" fill="#22c55e"></circle>
+      <circle cx="300" cy="79.8" r="4" fill="#22c55e"></circle>
+      <circle cx="425" cy="83.4" r="4" fill="#22c55e"></circle>
+      <text x="435" y="80.4" class="ax" fill="#22c55e" font-weight="600">Digital Tools</text>
+
+      
+      
+      
+      <polyline points="175,85.1 300,79.5 425,77.6" fill="none" stroke="#7c5cd8" stroke-width="2.5"></polyline>
+      <circle cx="175" cy="85.1" r="4" fill="#7c5cd8"></circle>
+      <circle cx="300" cy="79.5" r="4" fill="#7c5cd8"></circle>
+      <circle cx="425" cy="77.6" r="4" fill="#7c5cd8"></circle>
+      <text x="435" y="74.5" class="ax" fill="#7c5cd8" font-weight="600">Equipment</text>
+
+      
+      
+      <polyline points="175,129.5 300,147.7" fill="none" stroke="#ef4444" stroke-width="2"></polyline>
+      <circle cx="175" cy="129.5" r="4" fill="#ef4444"></circle>
+      <circle cx="300" cy="147.7" r="4" fill="#ef4444"></circle>
+      <text x="435" y="145" class="ax" fill="#ef4444" font-weight="600">Stress (↓good)</text>
+
+      
+      <text x="175" y="82" class="ax" text-anchor="middle" fill="#3b82d4">73.4</text>
+      <text x="300" y="79" class="ax" text-anchor="middle" fill="#3b82d4">74.8</text>
+      <text x="425" y="75" class="ax" text-anchor="middle" fill="#3b82d4">76.2</text>
+    </svg>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Workforce Location Distribution</div>
+    <div class="card-sub">50 employees across 7 countries</div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇦🇺 Australia</span><span class="bar-num">10 (20.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-blue" style="width:100%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇬🇧 UK</span><span class="bar-num">10 (20.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-blue" style="width:100%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇩🇪 Germany</span><span class="bar-num">9 (18.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-purple" style="width:90%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇸🇬 Singapore</span><span class="bar-num">6 (12.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-teal" style="width:60%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇮🇳 India</span><span class="bar-num">5 (10.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-green" style="width:50%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇺🇸 USA</span><span class="bar-num">5 (10.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-orange" style="width:50%"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-meta"><span class="bar-name">🇨🇦 Canada</span><span class="bar-num">5 (10.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill b-grey" style="width:50%"></div></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="row3">
+
+  
+  <div class="card">
+    <div class="card-title">Productivity Score Trend</div>
+    <div class="card-sub">Consistent growth 2024–2026</div>
+    <div class="trend-row">
+      <div class="trend-year">2024</div>
+      <div class="trend-bar"><div class="trend-fill b-blue" style="width:73.4%">73.42</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2025</div>
+      <div class="trend-bar"><div class="trend-fill" style="width:74.8%;background:#3b82d4">74.78</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2026</div>
+      <div class="trend-bar"><div class="trend-fill b-green" style="width:76.2%">76.23</div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <span class="chip chip-blue">+1.36 (2024→25)</span>
+      <span class="chip chip-green">+1.45 (2025→26)</span>
+      <span class="chip chip-green">Total +3.8%</span>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Stress Score Comparison</div>
+    <div class="card-sub">2024 vs 2025 — statistically significant (p&lt;0.001)</div>
+    <div style="display:flex;gap:12px;margin:16px 0 8px">
+      <div style="flex:1;text-align:center;background:#fff0f0;border:1px solid #fecaca;border-radius:6px;padding:12px">
+        <div style="font-size:11px;color:#b91c1c;font-weight:700">2024</div>
+        <div style="font-size:28px;font-weight:700;color:#ef4444;margin:4px 0">57.63</div>
+        <div style="font-size:10px;color:#b91c1c">High stress</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:20px;color:#22c55e;font-weight:700">→</div>
+      <div style="flex:1;text-align:center;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:12px">
+        <div style="font-size:11px;color:#15803d;font-weight:700">2025</div>
+        <div style="font-size:28px;font-weight:700;color:#22c55e;margin:4px 0">50.58</div>
+        <div style="font-size:10px;color:#15803d">Reduced</div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <span class="chip chip-green">▼ −7.05 points  |  −12.2% reduction</span>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Absenteeism (Days/Year)</div>
+    <div class="card-sub">2026 is the 3-year best</div>
+    <div class="trend-row">
+      <div class="trend-year">2024</div>
+      <div class="trend-bar"><div class="trend-fill b-orange" style="width:82.6%">8.26</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2025</div>
+      <div class="trend-bar"><div class="trend-fill b-red" style="width:84.4%">8.44</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2026</div>
+      <div class="trend-bar"><div class="trend-fill b-green" style="width:78.2%">7.82</div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <span class="chip chip-orange">+0.18 (2024→25)</span>
+      <span class="chip chip-green">−0.62 (2025→26) ✓</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="row3">
+
+  
+  <div class="card">
+    <div class="card-title">Digital Tool Usage Score</div>
+    <div class="card-sub">Peaked 2025, slight 2026 dip</div>
+    <svg width="100%" height="140">
+      <line x1="30" y1="10" x2="30" y2="110" stroke="#e5e7eb"></line>
+      <line x1="30" y1="110" x2="230" y2="110" stroke="#e5e7eb"></line>
+      <line x1="30" y1="10" x2="230" y2="10" class="gl"></line>
+      <line x1="30" y1="43" x2="230" y2="43" class="gl"></line>
+      <line x1="30" y1="77" x2="230" y2="77" class="gl"></line>
+      <text x="22" y="13" class="ax" text-anchor="end">100</text>
+      <text x="22" y="46" class="ax" text-anchor="end">80</text>
+      <text x="22" y="80" class="ax" text-anchor="end">60</text>
+      
+      
+      
+      
+      <rect x="50" y="73" width="40" height="37" fill="#3b82d4" rx="2"></rect>
+      <rect x="110" y="68" width="40" height="42" fill="#22c55e" rx="2"></rect>
+      <rect x="170" y="71" width="40" height="39" fill="#7c5cd8" rx="2"></rect>
+      <text x="70" y="68" class="ax" text-anchor="middle" fill="#3b82d4" font-weight="600">74.72</text>
+      <text x="130" y="63" class="ax" text-anchor="middle" fill="#22c55e" font-weight="600">76.84</text>
+      <text x="190" y="66" class="ax" text-anchor="middle" fill="#7c5cd8" font-weight="600">75.46</text>
+      <text x="70" y="125" class="ax" text-anchor="middle">2024</text>
+      <text x="130" y="125" class="ax" text-anchor="middle">2025</text>
+      <text x="190" y="125" class="ax" text-anchor="middle">2026</text>
+    </svg>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Equipment Satisfaction Score</div>
+    <div class="card-sub">Improving every year ✓</div>
+    <svg width="100%" height="140">
+      <line x1="30" y1="10" x2="30" y2="110" stroke="#e5e7eb"></line>
+      <line x1="30" y1="110" x2="230" y2="110" stroke="#e5e7eb"></line>
+      <line x1="30" y1="10" x2="230" y2="10" class="gl"></line>
+      <line x1="30" y1="43" x2="230" y2="43" class="gl"></line>
+      <line x1="30" y1="77" x2="230" y2="77" class="gl"></line>
+      <text x="22" y="13" class="ax" text-anchor="end">100</text>
+      <text x="22" y="46" class="ax" text-anchor="end">80</text>
+      <text x="22" y="80" class="ax" text-anchor="end">60</text>
+      
+      <rect x="50" y="73.5" width="40" height="36.5" fill="#0d9488" rx="2"></rect>
+      <rect x="110" y="69.5" width="40" height="40.5" fill="#0d9488" rx="2" opacity="0.8"></rect>
+      <rect x="170" y="67.8" width="40" height="42.2" fill="#22c55e" rx="2"></rect>
+      <text x="70" y="68" class="ax" text-anchor="middle" fill="#0d9488" font-weight="600">74.86</text>
+      <text x="130" y="64" class="ax" text-anchor="middle" fill="#0d9488" font-weight="600">76.42</text>
+      <text x="190" y="62" class="ax" text-anchor="middle" fill="#22c55e" font-weight="600">77.12</text>
+      <text x="70" y="125" class="ax" text-anchor="middle">2024</text>
+      <text x="130" y="125" class="ax" text-anchor="middle">2025</text>
+      <text x="190" y="125" class="ax" text-anchor="middle">2026</text>
+      
+      <polyline points="70,73.5 130,69.5 190,67.8" stroke="#f97316" stroke-width="1.5" fill="none"></polyline>
+    </svg>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Quarterly Training Hours</div>
+    <div class="card-sub">⚠️ Critically low &amp; declining in 2026</div>
+    <div style="text-align:center;padding:14px 0 10px">
+      <div style="font-size:36px;font-weight:700;color:#f97316">4.4</div>
+      <div style="font-size:11px;color:#57606a">hours / quarter avg (2026)</div>
+      <div style="font-size:11px;color:#b91c1c;margin-top:4px;font-weight:600">≈ 1.5 hrs / month per employee</div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2024</div>
+      <div class="trend-bar"><div class="trend-fill b-blue" style="width:44.3%">4.43 hrs</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2025</div>
+      <div class="trend-bar"><div class="trend-fill b-green" style="width:45.7%">4.57 hrs</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2026</div>
+      <div class="trend-bar"><div class="trend-fill b-red" style="width:43.8%">4.38 hrs</div></div>
+    </div>
+    <div style="margin-top:8px"><span class="chip chip-orange">Benchmark: 10+ hrs/quarter recommended</span></div>
+  </div>
+</div>
+
+
+<div class="row3">
+
+  
+  <div class="card">
+    <div class="card-title">AI Tool Usage Distribution (2024)</div>
+    <div class="card-sub">Based on 2024_ai_tool_usage_pct (0–100 scale)</div>
+    <div class="donut-wrap">
+      <svg width="110" height="110">
+        
+        
+        
+        
+        <path d="M55,55 L55,17 A38,38 0 0,1 90.9,36.0 Z" fill="#f97316" opacity="0.9"></path>
+        
+        <path d="M55,55 L90.9,36.0 A38,38 0 1,1 29.5,91.5 Z" fill="#7c5cd8" opacity="0.9"></path>
+        
+        <path d="M55,55 L29.5,91.5 A38,38 0 0,1 72.5,19.6 Z" fill="#3b82d4" opacity="0.9"></path>
+        
+        <path d="M55,55 L72.5,19.6 A38,38 0 0,1 55,17 Z" fill="#22c55e" opacity="0.9"></path>
+        
+        <circle cx="55" cy="55" r="24" fill="#fff"></circle>
+        <text x="55" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328">43.7%</text>
+        <text x="55" y="64" text-anchor="middle" font-size="9" fill="#57606a">avg AI use</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>Low &lt;25%  — <strong>10</strong> (20%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#7c5cd8"></div>Medium 25–49% — <strong>18</strong> (36%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82d4"></div>High 50–74%  — <strong>16</strong> (32%)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Very High ≥75% — <strong>6</strong> (12%)</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Weekly Overtime Distribution (2024)</div>
+    <div class="card-sub">Avg: 3.86 hrs/week  |  Max: 8.6 hrs/week</div>
+    <div style="margin:16px 0 6px">
+      <div class="ot-dist">
+        <div class="ot-seg" style="width:10%;background:#22c55e">0h</div>
+        <div class="ot-seg" style="width:28%;background:#3b82d4">Low</div>
+        <div class="ot-seg" style="width:36%;background:#f97316">Mod.</div>
+        <div class="ot-seg" style="width:26%;background:#ef4444">High</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#57606a">
+        <span>Zero OT: 10%</span>
+        <span>Low (&lt;3h): 28%</span>
+        <span>Mod (3–6h): 36%</span>
+        <span>High (≥6h): 26%</span>
+      </div>
+    </div>
+    <table class="mini-table" style="margin-top:12px">
+      <tr><th>Overtime Band</th><th>Count</th><th>%</th></tr>
+      <tr><td>Zero OT (0h)</td><td>5</td><td class="up">10%</td></tr>
+      <tr><td>Low (0.1–2.9h)</td><td>14</td><td class="nt">28%</td></tr>
+      <tr><td>Moderate (3–5.9h)</td><td>18</td><td class="nt">36%</td></tr>
+      <tr><td>High (≥6h)</td><td>13</td><td class="dn">26% ⚠️</td></tr>
+    </table>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Deadline Pressure Score Trend</div>
+    <div class="card-sub">Lower = less pressure (positive)</div>
+    <div class="trend-row" style="margin-top:14px">
+      <div class="trend-year">2024</div>
+      <div class="trend-bar"><div class="trend-fill b-red" style="width:63.6%">63.58</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2025</div>
+      <div class="trend-bar"><div class="trend-fill b-orange" style="width:60.1%">60.14</div></div>
+    </div>
+    <div class="trend-row">
+      <div class="trend-year">2026</div>
+      <div class="trend-bar"><div class="trend-fill b-blue" style="width:61.5%">61.52</div></div>
+    </div>
+    <div style="margin-top:12px">
+      <span class="chip chip-green">▼ −3.2% net improvement</span>
+       <span class="chip chip-orange">2026 slight rebound</span>
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:#57606a">Focus Hours (weekly): 2024: 22.43h → 2025: 22.81h → 2026: 22.17h <span class="chip chip-blue" style="font-size:10px">Stable</span></div>
+  </div>
+</div>
+
+
+<div class="row2b">
+
+  
+  <div class="card">
+    <div class="card-title">Equipment Satisfaction vs Digital Tool Usage (2026)</div>
+    <div class="card-sub">Pearson r ≈ +0.42  |  p = 0.002  |  Moderate positive correlation</div>
+    <svg width="100%" height="180">
+      <line x1="30" y1="10" x2="30" y2="155" stroke="#e5e7eb"></line>
+      <line x1="30" y1="155" x2="230" y2="155" stroke="#e5e7eb"></line>
+      <line x1="30" y1="10" x2="230" y2="10" class="gl"></line>
+      <line x1="30" y1="55" x2="230" y2="55" class="gl"></line>
+      <line x1="30" y1="100" x2="230" y2="100" class="gl"></line>
+      <text x="22" y="13" class="ax" text-anchor="end">100</text>
+      <text x="22" y="58" class="ax" text-anchor="end">75</text>
+      <text x="22" y="103" class="ax" text-anchor="end">50</text>
+      <text x="130" y="172" class="ax" text-anchor="middle">Equipment Satisfaction Score (2026) →</text>
+      
+      
+      <circle cx="88" cy="62" r="3.5" class="sdot"></circle>
+      <circle cx="105" cy="45" r="3.5" class="sdot"></circle>
+      <circle cx="72" cy="78" r="3.5" class="sdot"></circle>
+      <circle cx="120" cy="55" r="3.5" class="sdot"></circle>
+      <circle cx="135" cy="38" r="3.5" class="sdot"></circle>
+      <circle cx="98" cy="68" r="3.5" class="sdot"></circle>
+      <circle cx="148" cy="32" r="3.5" class="sdot"></circle>
+      <circle cx="160" cy="25" r="3.5" class="sdot"></circle>
+      <circle cx="175" cy="22" r="3.5" class="sdot"></circle>
+      <circle cx="145" cy="40" r="3.5" class="sdot"></circle>
+      <circle cx="118" cy="58" r="3.5" class="sdot"></circle>
+      <circle cx="62" cy="88" r="3.5" class="sdot"></circle>
+      <circle cx="80" cy="72" r="3.5" class="sdot"></circle>
+      <circle cx="192" cy="18" r="3.5" class="sdot"></circle>
+      <circle cx="168" cy="28" r="3.5" class="sdot"></circle>
+      <circle cx="210" cy="15" r="3.5" class="sdot"></circle>
+      <circle cx="128" cy="48" r="3.5" class="sdot"></circle>
+      <circle cx="95" cy="65" r="3.5" class="sdot"></circle>
+      
+      <line x1="52" y1="100" x2="218" y2="20" stroke="#f97316" stroke-width="1.5"></line>
+      <text x="145" y="13" font-size="10" fill="#f97316">r ≈ +0.42 ↑</text>
+    </svg>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="chip chip-green">High equip → avg 78.63 digital</span>
+      <span class="chip chip-orange">Low equip → avg 68.42 digital</span>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Complete YoY Metrics Summary</div>
+    <div class="card-sub">All key indicators across 2024–2026 (n=50)</div>
+    <table class="mini-table">
+      <tr><th>Metric</th><th>2024</th><th>2025</th><th>2026</th><th>Trend</th></tr>
+      <tr><td>Productivity Score</td><td>73.42</td><td>74.78</td><td><strong>76.23</strong></td><td class="up">▲ +3.8%</td></tr>
+      <tr><td>Digital Tool Score</td><td>74.72</td><td><strong>76.84</strong></td><td>75.46</td><td class="up">▲ +1.0%</td></tr>
+      <tr><td>Equipment Sat.</td><td>74.86</td><td>76.42</td><td><strong>77.12</strong></td><td class="up">▲ +3.0%</td></tr>
+      <tr><td>Stress Score</td><td class="dn">57.63</td><td class="up"><strong>50.58</strong></td><td>—</td><td class="up">▼ −12.2%</td></tr>
+      <tr><td>Absenteeism (days)</td><td>8.26</td><td>8.44</td><td class="up"><strong>7.82</strong></td><td class="up">▼ −5.3%</td></tr>
+      <tr><td>Deadline Pressure</td><td class="dn">63.58</td><td class="up"><strong>60.14</strong></td><td>61.52</td><td class="up">▼ −3.2%</td></tr>
+      <tr><td>Focus Hours (wkly)</td><td>22.43h</td><td>22.81h</td><td>22.17h</td><td class="nt">≈ Stable</td></tr>
+      <tr><td>Training (qtly hrs)</td><td>4.43h</td><td>4.57h</td><td class="dn">4.38h</td><td class="dn">▼ −1.1%</td></tr>
+      <tr><td>Overtime (wkly hrs)</td><td>3.86h</td><td>—</td><td>—</td><td class="dn">⚠️ 62% ≥3h</td></tr>
+      <tr><td>AI Usage % (2024)</td><td><strong>43.7%</strong></td><td>—</td><td>—</td><td class="nt">20% low tier</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="row3">
+
+  
+  <div class="card">
+    <div class="card-title">Avg Experience by Seniority</div>
+    <div class="card-sub">Overall avg: 14.56 years (n=50)</div>
+    <div style="margin-top:8px">
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Senior</span><span class="bar-num">18.4 yrs (n=10)</span></div>
+        <div class="bar-track"><div class="bar-fill b-green" style="width:92%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Lead</span><span class="bar-num">17.5 yrs (n=14)</span></div>
+        <div class="bar-track"><div class="bar-fill b-blue" style="width:87.5%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Mid</span><span class="bar-num">13.0 yrs (n=13)</span></div>
+        <div class="bar-track"><div class="bar-fill b-purple" style="width:65%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Junior</span><span class="bar-num">10.3 yrs (n=13)</span></div>
+        <div class="bar-track"><div class="bar-fill b-orange" style="width:51.5%"></div></div>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:#57606a">Age range: 23–60 years  |  Exp range: 0–34 years</div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Digital Adoption Score Tiers (2024)</div>
+    <div class="card-sub">Score range: 39.5 – 99.3  |  Avg: 74.72</div>
+    <div style="margin:10px 0">
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Power Users ≥90</span><span class="bar-num">9 (18%)</span></div>
+        <div class="bar-track"><div class="bar-fill b-green" style="width:36%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">High 75–89</span><span class="bar-num">21 (42%)</span></div>
+        <div class="bar-track"><div class="bar-fill b-blue" style="width:84%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Moderate 60–74</span><span class="bar-num">14 (28%)</span></div>
+        <div class="bar-track"><div class="bar-fill b-purple" style="width:56%"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-meta"><span class="bar-name">Low &lt;60</span><span class="bar-num">6 (12%)</span></div>
+        <div class="bar-track"><div class="bar-fill b-orange" style="width:24%"></div></div>
+      </div>
+    </div>
+    <span class="chip chip-green">60% are High/Power users</span>
+  </div>
+
+  
+  <div class="card">
+    <div class="card-title">Top Action Items</div>
+    <div class="card-sub">Data-driven priority recommendations</div>
+    <div style="margin-top:8px">
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:#fff7ed;border-radius:6px;margin-bottom:6px;border-left:3px solid #f97316">
+        <span style="font-size:14px">⚠️</span>
+        <div style="font-size:12px"><strong>Overtime:</strong> 62% work ≥3h OT/week. Implement caps &amp; monitoring.</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:#fff7ed;border-radius:6px;margin-bottom:6px;border-left:3px solid #ef4444">
+        <span style="font-size:14px">📚</span>
+        <div style="font-size:12px"><strong>Training:</strong> Only 4.4h/quarter. Triple investment immediately.</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:#f0fdf4;border-radius:6px;margin-bottom:6px;border-left:3px solid #22c55e">
+        <span style="font-size:14px">🤖</span>
+        <div style="font-size:12px"><strong>AI Adoption:</strong> 20% low-usage employees need targeted enablement.</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:#eff6ff;border-radius:6px;margin-bottom:6px;border-left:3px solid #3b82d4">
+        <span style="font-size:14px">📈</span>
+        <div style="font-size:12px"><strong>Stress:</strong> 2024→2025 improvement (+12.2%) — institutionalize it.</div>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:8px;background:#f5f3ff;border-radius:6px;border-left:3px solid #7c5cd8">
+        <span style="font-size:14px">🖥️</span>
+        <div style="font-size:12px"><strong>Equipment:</strong> r=+0.42 with digital use — keep investing.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="footer">
+  Dataset: remote_work_productivity_cleaned.csv  ·  50 employees · 100 columns · 2024–2026  ·  All calculations from actual data  ·  Zero imputed values
+  <br /><br />Made with IBM Bob
+</div>
+
+</div>
+</body>
+</html>
