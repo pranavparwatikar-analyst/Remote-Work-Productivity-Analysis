@@ -34,8 +34,7 @@ The dataset can be used to investigate:
 Tools & Technologies
 - SQL: Filtering, grouping, aggregations, comparisons, and KPI calculations.
 - Python: Data cleaning, exploratory analysis, validation, and statistical analysis (Pandas, NumPy, Matplotlib, Seaborn, where applicable).
-- Power BI: Interactive dashboard development and visual reporting.
-Potential KPIs
+-Potential KPIs:-
 Average productivity score, task completion rate, late-task rate, digital tool usage, AI tool usage, overtime hours, focus hours, meeting hours, stress score, absenteeism days, equipment satisfaction, training hours, workload score, deadline pressure, schedule adherence, and wellbeing score.
 Dataset Notes
 - The CSV is organized in a wide format: many metrics have separate columns for each year.
